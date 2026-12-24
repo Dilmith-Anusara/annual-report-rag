@@ -149,6 +149,12 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** The steps are Read, Split, Search, Answer, Measure and improve, and Share. Each one has a clear point where it is done.
 - **Note:** The student said this is a personal project, so no deadline or university rules were planned for.
 
+### D25. Keep blank pages in the saved file and skip them in Step 2
+- **Date:** 2026-12-24
+- **Decided by:** Student wanted the blank page left out, Claude suggested when to do it, student agreed
+- **Reason:** A blank page gives the search nothing to find. Keeping it in `pages.json` means the file still has the same number of pages as the PDFs, which makes missing pages easy to notice.
+- **Also considered:** removing it before saving. That would work, because each page carries its own page number, but the page counts would no longer match.
+
 ---
 
 # Part 2: Work log
@@ -219,3 +225,18 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The student explained which test would fail if `read_page` always returned sorted text, and answered correctly.
 - Work on collecting all five reports was paused to write a full plan first.
 - Committed the first tests, the plan and the updated log, and uploaded them to GitHub. All 7 tests passed before the upload.
+- The student listed the PDFs in the folder with Python and found all 5. The file name without `.pdf` will be used as the report name, because FinanceBench uses the same names.
+- The student counted the pages of all five reports in a notebook: 1,230 in total. `save_pages.py` must collect the same number.
+- `save_pages.py` now reads all five reports and collects 1,230 pages, the same number as counted in the notebook. Part 6 of Step 1 is done.
+- The student saved a small example to a JSON file in a notebook and loaded it back. The loaded data was the same as the original.
+- Claude tested saving all 1,230 pages as JSON in a temporary folder, before the student adds it to `save_pages.py`. The file is about 5 MB, loads in under a second, and matches the original pages exactly.
+- One of the 1,230 pages has no text: Boeing page 60. It has no pictures, only 4 drawn shapes. To remember in Step 2, because an empty page gives the search nothing to find.
+- The student added saving to `learning/save_pages.py`. It wrote `data/pages.json` with all 1,230 pages. Claude checked the file: the number of pages for each report is correct, and it matches the copy from the earlier test exactly.
+- The student suggested removing the blank page (Boeing page 60) because it gives no information. Claude suggested leaving it in the saved file and skipping it in Step 2 instead. Not decided yet.
+- The student loaded `pages.json` in a notebook. It has 1,230 pages, and the only blank one is Boeing page 60. The student agreed to keep it in the file and skip it in Step 2 (D25).
+- The student wrote two tests in `tests/test_saved_pages.py`: all pages are saved, and position 200 is AMD page 45. All 9 tests pass.
+- The student noticed that the fixed number 1,230 would make the first test fail when more reports are added. Claude tested a version that counts the pages in the PDFs instead, and it passes. The student has not added it yet.
+- The student changed the first test to count the pages in the PDFs, so it no longer depends on the number 1,230. All 9 tests pass.
+- The student explained that the second test would fail if a report such as ADOBE were added, because the order changes. Claude tried a version that finds the page by report and page number and compares its text with the PDF. It passed on the real file and with a made-up ADOBE report placed first, and it failed when the page numbers were made one too low, as it should. The student has not added it yet.
+- The student replaced the second test with one that finds a page by its report name and page number, then compares its text with the PDF. All 9 tests pass. Step 1 (Read) is finished.
+- Committed the saving code, the notebook, the new tests, the plan and this log, and uploaded them to GitHub.

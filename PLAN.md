@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 1, part 6
+**We are here:** Step 1 is finished. Looking back at it before planning Step 2
 
 ---
 
@@ -18,8 +18,8 @@ Get clear text out of the reports.
 - [x] 3. Check the text for problems
 - [x] 4. Choose the better version of each page *(added after checks showed that tables get mixed up in one version and letters go missing in the other)*
 - [x] 5. Write tests for choosing the version
-- [ ] 6. Find and read all five reports
-- [ ] 7. Save everything to one file
+- [x] 6. Find and read all five reports
+- [x] 7. Save everything to one file
 
 **Done when:** one file holds all 1,230 pages, each with its report name and page number.
 
@@ -27,7 +27,7 @@ Get clear text out of the reports.
 Cut the text into pieces that are easy to search.
 
 - [ ] 1. Look at how long the pages are
-- [ ] 2. Start simple: one page = one piece
+- [ ] 2. Start simple: one page = one piece, skipping blank pages
 - [ ] 3. Try smaller pieces
 - [ ] 4. Check whether tables get cut in half
 - [ ] 5. Write tests
@@ -87,3 +87,4 @@ Make a website people can use.
 | Date | Change | Why |
 |---|---|---|
 | 2026-12-24 | First version | To plan every step before carrying on |
+| 2026-12-24 | Skip blank pages in Step 2 | Boeing page 60 is blank, so there is nothing to search |
