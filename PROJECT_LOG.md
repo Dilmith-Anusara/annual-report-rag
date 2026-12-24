@@ -138,6 +138,17 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** Tests show quickly if a later change breaks something that worked. Writing them along the way stops them piling up at the end.
 - **First one:** `save_pages.py`.
 
+### D23. Plan every step and its smaller steps before carrying on
+- **Date:** 2026-12-24
+- **Decided by:** Student
+- **Reason:** To know where the work is going before doing it. The plan can change when new evidence shows that something is missing.
+
+### D24. Follow the six-step plan in `PLAN.md`
+- **Date:** 2026-12-24
+- **Decided by:** Claude wrote it, student agreed
+- **Reason:** The steps are Read, Split, Search, Answer, Measure and improve, and Share. Each one has a clear point where it is done.
+- **Note:** The student said this is a personal project, so no deadline or university rules were planned for.
+
 ---
 
 # Part 2: Work log
@@ -203,3 +214,8 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The student asked whether the user should type which PDF to read. Preparing the reports will read every PDF in the folder, so nothing needs typing. Whether the user should be able to pick a company when asking a question is still open, to be tested in the Search step.
 - The student moved `count_characters` and `read_page` into `learning/page_reader.py`, so they can be tested without reading a whole report. `save_pages.py` still gives the same result: 121 pages.
 - Committed the first practice code, the notebook and the updated log, and uploaded them to GitHub.
+- The student wrote the first three tests in `tests/test_page_reader.py`: spaces are not counted, no letters are lost on American Express page 177, and sorted text is used for the table on Boeing page 59. All three pass. The student changed an expected value on purpose to check that the first test can fail.
+- Problem: running the test file directly gave `ModuleNotFoundError`, because only pytest reads the setting that points to the `learning` folder. Tests must be run with pytest.
+- The student explained which test would fail if `read_page` always returned sorted text, and answered correctly.
+- Work on collecting all five reports was paused to write a full plan first.
+- Committed the first tests, the plan and the updated log, and uploaded them to GitHub. All 7 tests passed before the upload.

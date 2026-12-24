@@ -1,0 +1,89 @@
+# Project plan
+
+**Goal:** an app where you ask a question about a company's annual report and get the correct answer with its page number.
+
+This is a personal project to practise coding and learn about AI.
+
+**How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
+
+**We are here:** Step 1, part 6
+
+---
+
+## Step 1: Read
+Get clear text out of the reports.
+
+- [x] 1. Open a report
+- [x] 2. Read one page, then every page
+- [x] 3. Check the text for problems
+- [x] 4. Choose the better version of each page *(added after checks showed that tables get mixed up in one version and letters go missing in the other)*
+- [x] 5. Write tests for choosing the version
+- [ ] 6. Find and read all five reports
+- [ ] 7. Save everything to one file
+
+**Done when:** one file holds all 1,230 pages, each with its report name and page number.
+
+## Step 2: Split
+Cut the text into pieces that are easy to search.
+
+- [ ] 1. Look at how long the pages are
+- [ ] 2. Start simple: one page = one piece
+- [ ] 3. Try smaller pieces
+- [ ] 4. Check whether tables get cut in half
+- [ ] 5. Write tests
+
+**Done when:** there are at least two ways of splitting to compare in Step 3.
+
+## Step 3: Search
+Find the right page for a question.
+
+- [ ] 1. Search by matching words
+- [ ] 2. Search by meaning
+- [ ] 3. Measure how often each finds the right page for the 30 questions
+- [ ] 4. Try combining them, and compare the ways of splitting
+- [ ] 5. Test whether the user needs to choose a company
+- [ ] 6. Pick the best one and write tests
+
+**Done when:** there is a results table and a choice based on it.
+
+## Step 4: Answer
+Get a correct answer with a page number.
+
+- [ ] 1. Send a question and the pages found to Gemini
+- [ ] 2. Tell it to use only those pages, and to say "not found" if the answer is not there
+- [ ] 3. Check that the page numbers it gives are right
+- [ ] 4. Write tests
+
+**Done when:** you can type a question and get an answer with its page.
+
+## Step 5: Measure and improve
+Find out how good it is, and make it better.
+
+- [ ] 1. Decide how to mark an answer right or wrong
+- [ ] 2. Run the 30 questions to get the first score
+- [ ] 3. For each wrong answer, find out whether the search or the AI failed
+- [ ] 4. Change one thing at a time and measure again
+- [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
+- [ ] 6. Do a final test on questions never used before
+
+**Done when:** there is a final score and an explanation of what improved it.
+
+## Step 6: Share
+Make a website people can use.
+
+- [ ] 1. Build a simple page
+- [ ] 2. Put it online for free
+- [ ] 3. Write up the results
+
+**Done when:** someone else can open a link and ask a question.
+
+---
+
+## Known limits to come back to
+- Words inside pictures are not read. If this causes wrong answers in Step 5, add a part to fix it.
+- A page with both a table and missing letters would have its table mixed up. None of the five reports has one.
+
+## Changes to this plan
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-24 | First version | To plan every step before carrying on |
