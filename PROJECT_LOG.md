@@ -104,6 +104,40 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Decided by:** Claude suggested it, student agreed
 - **Reason:** The log shows how decisions were made and is open about which parts Claude wrote. `CLAUDE.md` holds personal learning notes that nobody needs to use the project.
 
+### D18. Experiment in notebooks first, and choose based on evidence
+- **Date:** 2026-12-23
+- **Decided by:** Student
+- **Reason:** Ideas should be tested, not assumed. Code moves to a normal Python file once it is known to work. Claude must say when an experiment is needed and why.
+- **Effect on earlier choices:** The tools in D7 have not been compared with others, so they count as starting guesses until tested.
+
+### D19. Read the reports with `sort=True`
+- **Date:** 2026-12-23
+- **Decided by:** Student, after testing both versions in a notebook
+- **Reason:** It keeps table columns in place, so each number stays under the correct year. On Boeing page 59, the unsorted text did not show which year a number belonged to.
+- **Cost:** The text is about 1.4 to 1.5 times longer over a whole report.
+- **Also considered:** unsorted text, which is shorter but can mix up table columns.
+- **Not tested yet:** whether it helps the AI model answer better, and whether it works on every table.
+
+### D20. Use sorted text, but switch to unsorted text on pages that lose letters
+- **Date:** 2026-12-24
+- **Decided by:** Claude suggested it, student questioned and tested it
+- **Replaces:** D19, which used sorted text on every page.
+- **Reason:** Sorted text keeps table columns but drops letters on 12 American Express pages. Comparing the number of characters in both versions finds those pages, and none of them has a table.
+- **Also considered:** a spelling checker (more complicated, and likely to flag correct names) and unsorted text everywhere (mixes up tables with blank cells).
+- **Known limits:** Words inside pictures are still not read. A future page with both a table and lost letters would have its table mixed up.
+
+### D21. Practice always goes in a notebook
+- **Date:** 2026-12-24
+- **Decided by:** Student
+- **Reason:** `read_pdf.py` was practice, so it should have been a notebook. From now on, `.py` files are only for tested code that the app will keep.
+- **Extends:** D18, which covered experiments and analysis.
+
+### D22. Write tests as each file is finished
+- **Date:** 2026-12-24
+- **Decided by:** Student
+- **Reason:** Tests show quickly if a later change breaks something that worked. Writing them along the way stops them piling up at the end.
+- **First one:** `save_pages.py`.
+
 ---
 
 # Part 2: Work log
@@ -138,6 +172,34 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Checked before uploading that the API keys were not in any of the files. The reports and `.env` are not uploaded.
 - `CLAUDE.md` and this log were left out of the upload until the student decides whether they should be public.
 - Uploaded this log and added `CLAUDE.md` to `.gitignore`, so Git leaves it out.
+- Started Step 1 (Read: get the words out of the reports). The student wrote `learning/read_pdf.py`, which opens the AMD report and counts its pages. Result: 121 pages.
+- Tested whether Python's built-in `open()` can read a PDF. As text it gave an error, and in the raw data a known sentence could not be found. PyMuPDF found that sentence on page 12. PyMuPDF has not been compared with other PDF libraries.
+- The student read one page, then every page of the AMD report. No page is empty. The shortest has 317 characters (page 115). Pages 2, 55, 97 and 115 were checked: they are short because the real pages have little on them, not because text is missing.
+- The student noticed that tables lose their layout when read as plain text, and that this may need special handling. Whether it causes wrong answers has not been tested yet.
+- Found that the printed page number differs from the PDF position. For example, PDF page 55 has 52 printed at the bottom.
+- The student ran the first notebook, `notebooks/01_tables.ipynb`. On AMD page 55, reading with `sort=True` kept the rows and columns of the table together.
+- The student noticed that unsorted text follows a pattern (label, then one number per year). Checked this on all five reports: it holds in the main financial tables looked at, but it breaks when a table has blank cells. Boeing leaves cells blank, so on page 59 "Dividends paid" is followed by one number with nothing to show its year. The other four reports use a dash in many empty cells, which keeps the pattern.
+- `sort=True` kept that Boeing number under the correct year. It has not been checked on every table.
+- The student confirmed in the notebook that the Boeing "Dividends paid" number is for 2020. Following the order of the unsorted text would have given 2022, which is wrong.
+- Measured the cost of `sort=True`. On Boeing page 59 (one large table) the text grew from 2,630 to 10,356 characters, and 8,071 of those are spaces. Over whole reports it is about 1.4 to 1.5 times longer.
+- The student questioned whether enough had been checked before D19. It had not: only two table pages had been looked at closely, so Claude ran checks on all 1,230 pages of the five reports.
+  - Passed: no odd symbols, no sideways pages, and no page flagged as having two columns by a rough check. All 35 pieces of evidence for the 30 questions are found with both reading methods. 12 pages have fewer than 30 words.
+  - Problem 1: on 12 American Express pages (176 to 183 and 248 to 251), `sort=True` loses letters. For example, "election" becomes "electon". Unsorted text is correct there. Changing the letter-joining setting did not fix it. The other four reports are not affected.
+  - Problem 2: words inside pictures are not read. The pie chart on American Express page 6 is an example. Four other pages have a picture covering at least 10% of the page.
+- D19 is therefore under review.
 
 **Not started yet**
 - The app itself. No part of the question answering has been built.
+
+### 2026-12-24
+
+**Done**
+- Found a way to spot pages where `sort=True` loses letters: count the characters without spaces in both versions. If the sorted version has fewer, letters were lost. Tested on all 1,230 pages, it found exactly the 12 known pages.
+- A spelling checker was considered and not used. It would probably flag company names and finance terms, and it could miss a lost letter when what is left is still a real word. This was not tested.
+- The student asked whether switching those pages to unsorted text would harm any tables. Checked all 12 pages with PyMuPDF's table finder and by eye: none has a table. The other 1,218 pages keep the sorted text.
+- Known limit: a future report could have a page with both a table and lost letters. Switching would then mix up that table.
+- The student wrote the function that picks the right version of a page and tested it on one page of each kind. Both gave the expected result.
+- The student wrote `learning/save_pages.py`, which collects the text of each page with its report name and page number. The first run collected 0 pages because the line that adds each page to the list was missing. After adding it, the result was 121 pages.
+- The student asked whether the user should type which PDF to read. Preparing the reports will read every PDF in the folder, so nothing needs typing. Whether the user should be able to pick a company when asking a question is still open, to be tested in the Search step.
+- The student moved `count_characters` and `read_page` into `learning/page_reader.py`, so they can be tested without reading a whole report. `save_pages.py` still gives the same result: 121 pages.
+- Committed the first practice code, the notebook and the updated log, and uploaded them to GitHub.
