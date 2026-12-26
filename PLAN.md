@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 1 is finished. Looking back at it before planning Step 2
+**We are here:** Step 2, part 3
 
 ---
 
@@ -26,10 +26,10 @@ Get clear text out of the reports.
 ## Step 2: Split
 Cut the text into pieces that are easy to search.
 
-- [ ] 1. Look at how long the pages are
-- [ ] 2. Start simple: one page = one piece, skipping blank pages
-- [ ] 3. Try smaller pieces
-- [ ] 4. Check whether tables get cut in half
+- [x] 1. Look at how long the pages are
+- [x] 2. Start simple: one page = one piece, skipping blank pages
+- [ ] 3. Try smaller pieces, where neighbours share a few lines, including from one page to the next
+- [ ] 4. Check how often tables get cut in half, and find a way to keep the years with their numbers
 - [ ] 5. Write tests
 
 **Done when:** there are at least two ways of splitting to compare in Step 3.
@@ -38,9 +38,9 @@ Cut the text into pieces that are easy to search.
 Find the right page for a question.
 
 - [ ] 1. Search by matching words
-- [ ] 2. Search by meaning
+- [ ] 2. Search by meaning: learn how it works, and test whether we need a vector database
 - [ ] 3. Measure how often each finds the right page for the 30 questions
-- [ ] 4. Try combining them, and compare the ways of splitting
+- [ ] 4. Try combining them, and compare the ways of splitting, including different chunk sizes and numbers of shared lines
 - [ ] 5. Test whether the user needs to choose a company
 - [ ] 6. Pick the best one and write tests
 
@@ -52,7 +52,8 @@ Get a correct answer with a page number.
 - [ ] 1. Send a question and the pages found to Gemini
 - [ ] 2. Tell it to use only those pages, and to say "not found" if the answer is not there
 - [ ] 3. Check that the page numbers it gives are right
-- [ ] 4. Write tests
+- [ ] 4. Experiment: can Gemini read the pie chart on American Express page 6 correctly? If yes, add what it reads to that page's text
+- [ ] 5. Write tests
 
 **Done when:** you can type a question and get an answer with its page.
 
@@ -80,7 +81,7 @@ Make a website people can use.
 ---
 
 ## Known limits to come back to
-- Words inside pictures are not read. If this causes wrong answers in Step 5, add a part to fix it.
+- Words inside pictures are not read. Of the five pages with large pictures, only American Express page 6 has numbers missing from its text. Step 4 has an experiment for it.
 - A page with both a table and missing letters would have its table mixed up. None of the five reports has one.
 
 ## Changes to this plan
@@ -88,3 +89,8 @@ Make a website people can use.
 |---|---|---|
 | 2026-12-24 | First version | To plan every step before carrying on |
 | 2026-12-24 | Skip blank pages in Step 2 | Boeing page 60 is blank, so there is nothing to search |
+| 2026-12-24 | Added a picture-reading experiment to Step 4 | The numbers in the pie chart on American Express page 6 are missing from our text |
+| 2026-12-25 | In Step 2 part 3, pieces also share lines from one page to the next | About 1 in 5 pages seems to start in the middle of a sentence |
+| 2026-12-26 | In Step 2 part 4, also find a way to keep the years with their numbers | When Boeing page 59 was cut in two, the second half of the table had no years, company name or units |
+| 2026-12-26 | In Step 3 part 4, also compare chunk sizes and numbers of shared lines | 400 tokens and 5 shared lines are only starting guesses |
+| 2026-12-26 | In Step 3 part 2, also test whether we need a vector database | The student asked, and about 3,000 chunks may be few enough to search without one |

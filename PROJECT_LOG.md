@@ -155,6 +155,21 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** A blank page gives the search nothing to find. Keeping it in `pages.json` means the file still has the same number of pages as the PDFs, which makes missing pages easy to notice.
 - **Also considered:** removing it before saving. That would work, because each page carries its own page number, but the page counts would no longer match.
 
+### D26. Test whether Gemini can read a chart, in Step 4
+- **Date:** 2026-12-24
+- **Decided by:** Student asked whether AI could read the pictures, Claude suggested when to test it, student agreed
+- **Reason:** The pie chart on American Express page 6 is the only large picture found whose numbers are missing from our text. The connection to Gemini is taught in Step 4, so the experiment fits there.
+- **Also considered:** doing it now (it would mean learning the AI connection early for one page) and leaving it out unless it caused wrong answers.
+- **Risk:** The model could misread the chart, so its answer must be compared with the real one before it is used.
+
+### D27. Share 5 lines between neighbouring chunks for now
+- **Date:** 2026-12-26
+- **Decided by:** Claude suggested it, student agreed and asked to test other numbers later
+- **Reason:** In a rough check, 5 lines included the start of the cut sentence on 88% of the pages that seem to start in the middle of one. With 3 lines it was 68%.
+- **Cost:** More repeated text.
+- **Also considered:** 3, 4, 6 and 8 lines, and sharing in both directions.
+- **Not final:** The number and the 400-token chunk size are both starting guesses. Step 3 will compare a few values by how often the search finds the right page.
+
 ---
 
 # Part 2: Work log
@@ -240,3 +255,68 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The student explained that the second test would fail if a report such as ADOBE were added, because the order changes. Claude tried a version that finds the page by report and page number and compares its text with the PDF. It passed on the real file and with a made-up ADOBE report placed first, and it failed when the page numbers were made one too low, as it should. The student has not added it yet.
 - The student replaced the second test with one that finds a page by its report name and page number, then compares its text with the PDF. All 9 tests pass. Step 1 (Read) is finished.
 - Committed the saving code, the notebook, the new tests, the plan and this log, and uploaded them to GitHub.
+- Looked back at Step 1. The student explained its purpose and asked whether an AI model could read the pictures.
+- Looked at the five pages with large pictures. Three are line graphs with their numbers in a table on the same page, and those tables are in our saved text. One is a diagram with no numbers. Only the pie chart on American Express page 6 has numbers that are missing from that page's text. None of the 30 test questions uses any of these five pages as evidence.
+- Claude suggested trying an AI model on the pie chart in Step 4, after the AI model is connected in the app. Not decided yet.
+- Added the picture-reading experiment to Step 4 of the plan (D26).
+- Claude measured the pages with the planned search model's own way of counting text (tokens). The model reads at most 512 tokens at once, and 691 of the 1,230 pages are longer than that. The middle page length is 570 and the longest is 1,365 (American Express page 38). So with one page as one piece, this model would not see the end of more than half the pages. How much this harms the search has not been tested.
+- Showed the student the smaller steps of Step 2. Waiting for agreement before starting.
+
+### 2026-12-25
+
+**Done**
+- The student agreed with the smaller steps of Step 2. Started part 1: look at how long the pages are.
+- The student counted the words on every page in `notebooks/03_page_lengths.ipynb`: shortest 0, longest 1,104, average 430. The student also checked the median without being asked, because very long pages can pull the average up. It is 420.5, close to the average, so that has not happened much here.
+- The student added matplotlib 3.11.2 for charts and drew a histogram of the page lengths. The largest group is 200 to 299 words (271 pages), and 984 of the 1,230 pages (80%) have 200 to 699 words.
+- Claude checked the groups by report. PepsiCo has 174 of the 271 pages in the largest group.
+- The student read the 13 pages with fewer than 30 words and found that the 7 pages with more than 1,000 words are all from American Express. Claude checked that those 7 pages are all in its "Risk Factors" section.
+- The student noticed that some short pages only make sense together with the text around them. Claude checked PepsiCo pages 217 and 395: both start in the middle of a sentence from the page before.
+- Rough check: 252 of the 1,229 pages with text start with a small letter, so they probably start in the middle of a sentence. The real number could be higher or lower.
+- Changed the plan because of this: in part 3, neighbouring pieces will also share a few lines from one page to the next. Whether this helps the search will be tested in Step 3.
+- Part 1 of Step 2 is done.
+- The student explained why each chunk keeps its report name and page: different reports have similar text. Claude checked, and "net income", "total assets" and "net cash provided by operating activities" each appear in all five reports.
+
+### 2026-12-26
+
+**Done**
+- The student wrote `split_by_page` in `learning/splitter.py` (one page = one chunk, blank pages skipped) and a test for it in `tests/test_splitter.py`. The student filled in the expected numbers. All 10 tests pass. On the real pages it gives 1,229 chunks. Part 2 of Step 2 is done.
+- Claude measured how many tokens the search model makes from our words. On pages with at least 100 words, the middle value is about 1.3 tokens per word, and the highest is 2.6 (American Express page 169). So a limit counted in words would not be safe for every page, and part 3 will count tokens.
+- Ran all the tests again before starting part 3: 10 of 10 pass. Claude also checked that the new test can fail, using two copies of `splitter.py` broken on purpose outside the project. It failed when blank pages were kept (3 chunks instead of 2) and when the page numbers were one too low (2 instead of 3).
+- The student asked for a check of whether part 2 was really done, not only whether the tests pass. Claude checked the 1,229 whole-page chunks:
+  - Passed: every page with text has a chunk, every chunk has its own report and page label, no two chunks have the same text, and the pages for all 35 pieces of evidence are there.
+  - Small issue: two chunks have almost no content (Boeing page 58, which only has its page number, and American Express page 237, "SCHEDULE B RESERVED").
+  - Main limit: 691 chunks are too long for the search model, so it would miss about 24% of all the text. 27 of the 35 pieces of evidence are on pages that are too long. This does not show that the evidence itself is in the part that gets missed. Part 3 deals with this.
+- The student agreed that part 2 is done and asked to start part 3 (smaller chunks).
+- Problem: VS Code warned that `transformers` could not be found in the new notebook. The library was installed, but the notebook had no Python (kernel) selected. The student selected the project's `.venv`.
+- Compared words and tokens on real pages. Boeing page 59 (a table) has 376 words but 730 tokens. American Express page 38 (paragraphs) has 1,104 words and 1,363 tokens. Tables use many more tokens per word, so chunk size will be measured in tokens, not words.
+- The student ran the token examples and predicted "6 or 7" tokens for "Goodwill was $1,158 million". The result is 7. Part 3a is done.
+- Claude tested a way of cutting a page into parts, line by line, with at most 400 tokens in each. On Boeing page 59 it gives two parts (384 and 346 tokens) and loses no text. The longest single line in all five reports is 69 tokens, so a line is never too big for a part. The 400 is a starting guess, not a tested choice.
+- The student cut Boeing page 59 into two parts (384 and 346 tokens) and noticed that the cut separates the heading "Cash flows - investing activities:" from its rows.
+- Found a second problem: the second part has no years, company name, table title or "Dollars in millions", because these are only at the top of the page. Sharing a few lines should fix the heading, but not this. Added it to part 4 of the plan.
+- The student added sharing 3 lines between the two parts of Boeing page 59, and correctly predicted that it would fix the lost section title but not the lost years. The parts now have 384 and 380 tokens.
+- Before sharing lines between pages, Claude checked how pages end. On 1,165 of the 1,229 pages with text, at least one of the last 3 lines is blank, and on 910 the last line with text is only a page number. So taking the last 3 lines as they are would mostly share nothing useful. Blank lines and page numbers need to be left out first.
+- The student saw that the last 3 lines of PepsiCo page 216 are two empty lines and a page number, and suggested checking for symbols, but doubted it because a symbol does not always have meaning. This led to the rule "the line must contain a letter".
+- Claude compared rules on the 1,229 pages with text. Counted pages where all 3 shared lines contain words and none is a repeated line from the bottom of the page: no rule 48, not empty 116, not empty and not only a number 933, contains a letter 1,014. With no rule, 831 pages would share nothing useful at all.
+- Known limit: 187 PepsiCo pages end with the same line ("PepsiCo Pension Equalization Plan - 409A Program"), which contains letters, so one of the 3 shared lines is wasted on those pages.
+- The student wrote `has_letters` and `get_useful_lines` in the notebook. On PepsiCo page 216 they now pick the 3 lines with the unfinished sentence.
+- The student explained that using this rule to clean whole pages would lose important details. Claude checked: at least 226 table rows on 119 pages have two or more numbers and no letters, for example the years "2022 2021 2020" on PepsiCo page 62. So the rule is used only to choose which lines to share, and never to remove text.
+- The student joined the last 3 useful lines of PepsiCo page 216 to page 217, and the whole sentence can now be read in one chunk.
+- The student asked about the other direction: page 216 still ends in the middle of its sentence. Sharing in one direction puts the whole sentence in the chunk for page 217, as long as enough lines are shared. Sharing in both directions would repeat more text, and has not been tested.
+- Rough check on the 252 pages that start with a small letter: 3 shared lines include the start of the sentence on 172 pages (68%), 4 lines on 206 (82%), 5 lines on 221 (88%), 6 lines on 235 (93%) and 8 lines on 243 (96%). Full stops in the middle of a sentence, such as in "Inc.", can make these numbers too high.
+- Known risk: a chunk can now hold a few lines from the page before its label, so a page number shown to the user could be one page too late. To check in Step 4.
+- Claude tested the full splitting code privately on all the reports, with at most 400 tokens per chunk. With 5 shared lines there are 3,033 chunks and about 44% repeated text. With 3 shared lines there are 2,733 chunks and about 24%. No chunk is over 400 tokens in either case. The student has not run this yet.
+- The student asked how the tokenizer, the search, vector databases and token limits work. Claude checked our search model: its tokenizer type is WordPiece, its limit is 512 tokens, and it turns each text into 384 numbers. Comparing one question with 3,033 made-up lists of 384 numbers took under a millisecond with NumPy, so a vector database may not be needed for speed. Added this to part 2 of Step 3.
+- Small demonstration of searching by meaning, with one question about profit and four sentences. The best match shared no words with the question. But a sentence about net income scored the same (0.60) as one about offices in Seattle, so this search can make mistakes. Four sentences are too few to judge it.
+- The student turned the cutting code into the function `split_lines`. With 5 shared lines, Boeing page 59 gives three parts (384, 395 and 126 tokens).
+- Claude ran the student's functions, plus the next piece of code, on all the reports before giving it to the student: 3,033 chunks, none over 400 tokens, all 1,229 pages with text are covered, and no line of text is lost. Six chunks add almost nothing new, for example only a page number after the shared lines. That is few enough to leave.
+- The student wrote `split_by_size` and ran it on all five reports in the notebook: 3,033 chunks, the same number as in Claude's test. The student explained that shared lines must be emptied when a new report starts, because AMD's first page would otherwise get Amcor's last lines.
+- Claude prepared two checks for the student to run (chunk size and missing lines) and tried them on chunks broken on purpose. With the last chunk of each long page thrown away, the size check still passed, but the missing-lines check found 11,669 missing lines. So both checks are needed.
+- The student ran both checks on the 3,033 chunks: the longest has 400 tokens, the shortest 44, and no lines are missing. Part 3d of Step 2 is done.
+- The student wrote `learning/token_counter.py`, which counts tokens with the search model's own tokenizer, and a test for it. All 11 tests pass. The tests now take about 12 seconds, up from about 1 second, because the tokenizer has to load.
+- Claude put the student's notebook functions together in one file outside the project and ran it on all the reports. It gives the same results as the notebook: 1,229 whole-page chunks and 3,033 smaller chunks.
+- The student moved the splitting functions into `learning/splitter.py`. All 11 tests pass.
+- The student said they felt lost when asked which tests to write next. Went back to the big picture before continuing.
+- Went through `split_lines` with a small example of packing boxes. The student worked out the last step and the final boxes correctly (AB, CD, E). Claude ran the same example through the real function and got the same result.
+- The student worked out the same example with 1 shared line: four boxes (AB, BC, CD, DE), because the copies take up space. This matches the real function.
+- The student added a test that every chunk from `split_by_size` fits the limit, and explained why the test uses `max_tokens` and not the number 400. All 12 tests pass. Claude checked that the test fails on a copy of the code that forgets to count the shared lines.
+- Committed the splitting code, the token counter, the tests, both notebooks, the plan and this log.

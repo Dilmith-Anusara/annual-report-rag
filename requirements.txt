@@ -14,3 +14,4 @@ requests==2.34.2
 sentence-transformers==6.3.0
 streamlit==1.69.0
 ipykernel==7.4.0
+matplotlib==3.11.2
