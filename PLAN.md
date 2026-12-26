@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 2, part 3
+**We are here:** Step 2, part 4
 
 ---
 
@@ -28,9 +28,9 @@ Cut the text into pieces that are easy to search.
 
 - [x] 1. Look at how long the pages are
 - [x] 2. Start simple: one page = one piece, skipping blank pages
-- [ ] 3. Try smaller pieces, where neighbours share a few lines, including from one page to the next
+- [x] 3. Try smaller pieces, where neighbours share a few lines, including from one page to the next
 - [ ] 4. Check how often tables get cut in half, and find a way to keep the years with their numbers
-- [ ] 5. Write tests
+- [ ] 5. Write the tests that are still missing: text from one report never ends up in another, and neighbouring pages share lines
 
 **Done when:** there are at least two ways of splitting to compare in Step 3.
 
@@ -94,3 +94,4 @@ Make a website people can use.
 | 2026-12-26 | In Step 2 part 4, also find a way to keep the years with their numbers | When Boeing page 59 was cut in two, the second half of the table had no years, company name or units |
 | 2026-12-26 | In Step 3 part 4, also compare chunk sizes and numbers of shared lines | 400 tokens and 5 shared lines are only starting guesses |
 | 2026-12-26 | In Step 3 part 2, also test whether we need a vector database | The student asked, and about 3,000 chunks may be few enough to search without one |
+| 2026-12-26 | Named the missing tests in Step 2 part 5 | The review of part 3 showed that these two things work on our reports, but no automatic test protects them |

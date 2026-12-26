@@ -320,3 +320,7 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The student worked out the same example with 1 shared line: four boxes (AB, BC, CD, DE), because the copies take up space. This matches the real function.
 - The student added a test that every chunk from `split_by_size` fits the limit, and explained why the test uses `max_tokens` and not the number 400. All 12 tests pass. Claude checked that the test fails on a copy of the code that forgets to count the shared lines.
 - Committed the splitting code, the token counter, the tests, both notebooks, the plan and this log.
+- The student asked Claude to finish part 3, so Claude wrote the last test, `test_split_by_size_keeps_every_line`. It fails on a copy of the code that forgets to save the last chunk. All 13 tests pass.
+- Reviewed part 3 on the five reports: 3,033 chunks, the longest has 400 tokens, no missing lines, all 1,229 pages with text are covered, the first chunk of each report starts with that report's own text, and the pages for all 35 pieces of evidence have chunks. Part 3 of Step 2 is done.
+- Still open after part 3: years can be separated from their numbers (part 4), two behaviours have no automatic test yet (part 5), and the chunk size and number of shared lines are guesses (Step 3).
+- Committed the last test, the plan and this log, and uploaded all the work on splitting to GitHub.

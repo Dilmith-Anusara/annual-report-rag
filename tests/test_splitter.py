@@ -23,3 +23,23 @@ def test_split_by_size_makes_chunks_that_fit():
 
   for chunk in chunks:
     assert count_tokens(chunk["text"]) <= max_tokens
+
+def test_split_by_size_keeps_every_line():
+  lines = []
+
+  for number in range(200):
+    lines.append("This is line number " + str(number))
+
+  pages = [{"report": "TEST_REPORT", "page": 1, "text": "\n".join(lines)}]
+
+  chunks = split_by_size(pages)
+
+  chunk_lines = []
+
+  for chunk in chunks:
+    chunk_lines = chunk_lines + chunk["text"].splitlines()
+
+  assert len(chunks) > 1
+
+  for line in lines:
+    assert line in chunk_lines
