@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 2, part 4
+**We are here:** Step 2, part 5
 
 ---
 
@@ -29,7 +29,7 @@ Cut the text into pieces that are easy to search.
 - [x] 1. Look at how long the pages are
 - [x] 2. Start simple: one page = one piece, skipping blank pages
 - [x] 3. Try smaller pieces, where neighbours share a few lines, including from one page to the next
-- [ ] 4. Check how often tables get cut in half, and find a way to keep the years with their numbers
+- [x] 4. Check how often tables get cut in half, and find a way to keep the years with their numbers
 - [ ] 5. Write the tests that are still missing: text from one report never ends up in another, and neighbouring pages share lines
 
 **Done when:** there are at least two ways of splitting to compare in Step 3.
@@ -83,6 +83,7 @@ Make a website people can use.
 ## Known limits to come back to
 - Words inside pictures are not read. Of the five pages with large pictures, only American Express page 6 has numbers missing from its text. Step 4 has an experiment for it.
 - A page with both a table and missing letters would have its table mixed up. None of the five reports has one.
+- Keeping the years with their numbers does not work for every table. It misses tables that continue from the page before (Amcor page 28) and years that stand alone on a line (American Express page 155). It can also copy the wrong row: years that are values and not column names (PepsiCo page 86), or the years of an earlier table on the same page (Boeing page 31). If wrong years cause wrong answers in Step 4 or 5, come back to this.
 
 ## Changes to this plan
 | Date | Change | Why |

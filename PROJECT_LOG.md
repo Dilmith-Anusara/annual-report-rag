@@ -170,6 +170,21 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Also considered:** 3, 4, 6 and 8 lines, and sharing in both directions.
 - **Not final:** The number and the 400-token chunk size are both starting guesses. Step 3 will compare a few values by how often the search finds the right page.
 
+### D28. Copy the latest line with years into the next chunk (as an experiment)
+- **Date:** 2026-12-27
+- **Decided by:** Student suggested copying lines from the top of the page, Claude tested it and suggested copying only the line with years, student agreed
+- **Reason:** On all the reports, table chunks with no year went from 47 to 7, with about 1% more text.
+- **Also considered:** copying the first 2, 5 or 8 lines of the page. The first 5 lines left 19 chunks with no year and added 30% more text. That version would also keep the table title and the units.
+- **Not final:** It stays in the notebook until we have checked that the copied years belong to the right table.
+
+### D29. Use the fix in the app, with a stricter rule for finding the years
+- **Date:** 2026-12-27
+- **Decided by:** Student suggested the white space rule and moved the fix into `splitter.py`, after Claude tested it
+- **Replaces:** the rule in D28 (any line with two years). Now the years must be in at least two separate columns.
+- **Reason:** The first rule copied a wrong line on Amcor page 101. With the new rule, table chunks with no year go from 47 to 9 on all the reports, and from 9 to 1 on the pages that hold evidence for the test questions.
+- **Also considered:** looking for the words "in millions" (only 100 of 357 rows of years have them on the same line).
+- **Known problem:** At least 9 of the 132 table chunks that get a copied line have a wrong or unrelated one. None of these pages holds evidence for the test questions.
+
 ---
 
 # Part 2: Work log
@@ -324,3 +339,57 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Reviewed part 3 on the five reports: 3,033 chunks, the longest has 400 tokens, no missing lines, all 1,229 pages with text are covered, the first chunk of each report starts with that report's own text, and the pages for all 35 pieces of evidence have chunks. Part 3 of Step 2 is done.
 - Still open after part 3: years can be separated from their numbers (part 4), two behaviours have no automatic test yet (part 5), and the chunk size and number of shared lines are guesses (Step 3).
 - Committed the last test, the plan and this log, and uploaded all the work on splitting to GitHub.
+- Before planning part 4, Claude made a rough count of table chunks without years. A line counts as a table row if it has at least two numbers separated by wide gaps, and a chunk counts as a table chunk if it has 5 or more such rows. Of 370 table chunks, 50 (about 14%) have no year in them. For 40 of these, a line with the years is on the same page. The problem affects 9 of the 29 different pages that hold evidence for the test questions. Whether it causes wrong answers has not been tested.
+- Showed the student the smaller steps of part 4. Waiting for agreement before starting.
+- Started part 4a. The student noted that values in a table row have gaps between them, and that a table can also have title lines with only text. This gives the rule: a line is a table row if it has at least two numbers separated by wide gaps, and title lines are not counted.
+- Claude tested a simple version of this rule on all pages. It gives nearly the same counts as the first rough rule: 387 table chunks, 47 without a year (before: 370 and 50). Known limits: it misses rows with only one number, such as Boeing's "Dividends paid", and it wrongly accepts a few ordinary sentences that have wide gaps.
+- Problem: the new notebook gave `ModuleNotFoundError: No module named splitter`. The cause was a typo: `os.chdir("...")` with three dots, which on this laptop stays in the same folder without an error. It should be two dots. Python also remembers the failed folder, so the notebook has to be restarted after the fix.
+- The student fixed both typos and renamed the notebook to `05_tables_in_chunks.ipynb`. The table row rule gives the expected answer on all four example lines. The student explained why it misses "Dividends paid": the row has only one number. Part 4a is done.
+
+### 2026-12-27
+
+**Done**
+- The student found the table chunks in the notebook: 387 of 3,033, the same as in Claude's test.
+- The student suggested looking for the years in the top row of the table, where the column names are. Claude compared this with only checking whether a year appears anywhere in the chunk. 47 table chunks have no year at all, and 90 have no row with at least two years. The student's idea finds real cases that the simple check misses: on Amcor page 30, the table has lost its years, but a sentence below it mentions 2023.
+- The 90 also includes tables that are fine, because they give the year in another way, such as "December 31, 2022" on its own row. So the real number is probably between 47 and 90. This was judged from 8 examples, not from all of them.
+- The student ran both checks in the notebook and got 47 and 90, the same as in Claude's test. The student also explained why the check says False for rows with only one year each.
+- The student asked whether a normal number could be mistaken for a year. Claude tested this on the 387 table chunks: no year was found inside a longer number, and a stricter check gives the same 47 and 90. The reports write such numbers with a comma (26 numbers look like 2,0xx), so they do not match. A number without a comma that stands alone could still fool the check, and not every line was read.
+- Correction: the earlier entry said the real number is probably between 47 and 90. That upper limit is not safe. 60 other table chunks pass the check only because of lines where the years are not in separate columns, such as a sentence or a note that mentions two years. Some of these have lost their column years (for example PepsiCo page 67), and others are fine. So the real number could be above 90. The 47 chunks with no year at all are the clearest cases.
+- The student looked at two of the 47 chunks (Amcor pages 52 and 53) and could not tell which year each number belongs to. The student said an AI model could mix up the years. This has not been tested yet.
+- Claude checked where the years went for the 47 chunks. For 39 of them, a line with at least two years is on the same page. For 38 of these it is a row of column names above the chunk, and for Amcor pages 52 and 53 it is in the chunk just before. The other 8 have no such line on their page, and have not been looked at one by one.
+- The student counted in the notebook that 39 of the 47 chunks have a line with years on their page, the same as in Claude's test. Part 4b is done.
+- The student suggested a fix: copy the first couple of lines of the page into the next chunk. Claude tested this idea, and copying only the latest line with at least two years, on all the reports outside the project. Results (table chunks with no year / extra text compared with now):
+  - Now: 47 / 0%
+  - First 2 lines: 44 / 6.9%
+  - First 5 lines: 19 / 30.2%
+  - First 8 lines: 14 / 87.2%, and some chunks go over the 400-token limit
+  - Only the latest line with years: 7 / 1.2%
+- All of these versions keep every line. The first 2 lines are usually the company name and the title, and the years come a little later (within the first 5 lines for 30 of the 39 chunks). Copying the first lines has one advantage: it also keeps the table title and the units.
+- Not checked yet: whether the copied line always belongs to the right table. Claude recommended copying only the line with years. Waiting for the student's agreement.
+- The student agreed to start part 4c with the recommended fix (see D28).
+- For a page with two tables, the student suggested copying the first line with years, because it has the most years. Explained that the rows after the cut belong to the second table, so the latest line with years is the one to copy.
+- Claude ran the new cutting function on all the reports before giving it to the student: 3,057 chunks, no chunk over 400 tokens, and 7 table chunks with no year (before: 47). On Amcor page 52, the second part now starts with "As of June 30, 2023 2022".
+- The student added the new cutting function to the notebook and tried it on Amcor page 52. The second part now starts with the years, and the student read the right value from it: total liabilities of 12,913 for 2023. Part 4c-1 is done.
+- The student explained that a chunk would go over 400 tokens if the years were copied after counting the tokens. Claude tested this on all the reports: 121 of 3,033 chunks would be over 400, and the longest would have 456.
+- Claude ran the next notebook cells before giving them to the student: 3,057 chunks, 401 table chunks, 7 with no year.
+- Still to check in part 4c-3: in about 32 table chunks, the copied line is not a row of column names but another line with two years, such as a sentence. It is not known yet how many of these are wrong.
+- The student ran the new cutting on all five reports in the notebook and got the same numbers as Claude: 3,057 chunks, 401 table chunks, 7 with no year. The student explained that there are more chunks because the copied lines take up space. Part 4c-2 is done.
+- Claude read the 7 chunks that still have no year. Three do not need years (a table of contents and two tables of ages). In three, each year stands alone on its own line, so our rule of two years on one line does not find it (American Express page 155, PepsiCo pages 41 and 48). In one, the table starts on the page before (Amcor pages 27 and 28), which is close to the student's guess about tables that continue further.
+- Problem found: the fix can copy the wrong line. On Amcor page 101, the right row is "2023 2022 2021", but the table row "Less: 2018/2019 Restructuring programs" also has two years, so it replaced the right one. A stricter rule, where the years must be in separate columns, copies the right row on this page. The student will look at this page next (part 4c-3).
+- The student looked at Amcor page 101 and saw that the copied line is a row of values, not the row of column names. Part 4c-3 is done: the first version of the fix can copy the wrong line.
+- The student suggested two ways to recognise the right row: years separated by white space, or the words "$ in millions", and said the second one must be checked on other tables. Claude checked: of 357 rows with years in separate columns, only 100 also have the word "million" on the same line (Amcor 49 of 73, American Express 44 of 66, AMD 3 of 46, Boeing 3 of 103, PepsiCo 1 of 69). So the words do not work for all reports, but the white space does.
+- Claude tested the white space rule (years in at least two separate columns) on all the reports: 3,038 chunks, 403 table chunks, 9 with no year, no chunk over 400 tokens, no missing lines. It has 2 more chunks with no year than the first version, because sentences with years are no longer copied. Of the 132 lines it copies into table chunks, Claude read the 17 unusual ones, and about 4 look wrong (for example a sentence with wide gaps on Boeing page 37). The other 115 were not read one by one.
+- The student added `is_year_row` to the notebook. It gives the expected answer on all four example lines. Part 4c-4 is done.
+- The student asked what the "Canada" example line is, because it could not be judged without its table. Claude checked: it is on PepsiCo page 86, in a table of tax years still open to audit, where the years are the values and not the column names. The student noted that this means there is more than one table format.
+- The rule wrongly accepts four rows of that table (United States, Mexico and two for Canada). A search for rows with year ranges in separate columns found this kind of table on that page only. The Canada line is copied into the next chunk, but that chunk also has the right row of years for its own table, so the harm looks small. Left as a known limit.
+- The student put the stricter rule into the cutting function and ran everything again: 3,038 chunks, 403 table chunks, 9 with no year. On Amcor page 101, the second chunk now starts with "2023 2022 2021". Part 4c-5 is done.
+- The number of table chunks with no year went from 7 to 9. The student was not sure whether that is worse, so Claude compared the chunks of both versions. On PepsiCo page 82, the first version copied a sentence about 2020 above values that belong to 2021 and 2022, which could mislead the AI model, so no line is better there. On American Express page 154, the first version copied "December 31, 2022, 2021 and 2020:", which was a little useful but did not say which numbers belong to which year.
+- The student repeated the two safety checks on the new chunks: the longest has 400 tokens and no lines are missing. The student explained that a chunk without a year is safer than one with a wrong year. Part 4c is done.
+- Started part 4d: moving the fix into `learning/splitter.py`. Claude first tried it on a copy outside the project: all 13 tests still pass, and all five reports give 3,038 chunks, the same as in the notebook. Claude also prepared a new test. It passes with the fix, and fails with the old code, with the first version of the rule, and with a version that copies the first row of years instead of the latest.
+- After this change, running `05_tables_in_chunks.ipynb` again will give different "before" numbers, because the notebook uses `split_by_size` from `splitter.py`. The student will add a note about this to the notebook.
+- The student added the note to the notebook and the fix to `learning/splitter.py`. All 13 tests pass, and Claude checked that the code is the same as the tested copy. Parts 4d-1 and 4d-2 are done.
+- The student was not sure whether 13 passing tests prove that the fix works. They do not: the same 13 tests passed before the fix, and none of their example texts has a row of years. The next step is a test made for the fix (4d-3).
+- The student added the test `test_split_by_size_copies_the_latest_years` and saw it pass, fail with the old rule, and pass again after putting the new rule back. The student named the line that the old rule copied: "Less: 2018/2019 program". All 14 tests pass. Part 4d is done.
+- Reviewed part 4 on the five reports with the real `splitter.py`: 3,038 chunks, the longest has 400 tokens, and all 1,229 pages with text are covered. Table chunks with no year went from 47 to 9. On the 29 pages that hold evidence for the test questions, they went from 9 to 1 (American Express page 155).
+- The review also found a new weakness: when a page has a second table without its own row of years, the next chunk can get the years of the earlier table. Claude read the 8 chunks that looked suspicious. Three of them are right (Boeing page 96 and two on PepsiCo page 94), and five have the years of an earlier table (AMD 82, American Express 121, Boeing 31, PepsiCo 71 and 79). With the 4 found before, that makes at least 9 wrong lines of 132. Not all of the 132 were read. Part 4 of Step 2 is done, with these known limits.
+- The student agreed with the plan for part 5 (two tests and a look back at Step 2). Committed part 4: the fix, its test, the notebook, the plan and this log.

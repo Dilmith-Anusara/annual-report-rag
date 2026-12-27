@@ -43,3 +43,24 @@ def test_split_by_size_keeps_every_line():
 
   for line in lines:
     assert line in chunk_lines
+
+def test_split_by_size_copies_the_latest_years():
+  year_line = "(in millions)      2022      2021"
+
+  lines = [
+    "Old table      2019      2018",
+    year_line,
+    "Less: 2018/2019 program      30      20",
+  ]
+
+  for number in range(100):
+    lines.append("Product " + str(number) + "      500      400")
+
+  pages = [{"report": "TEST_REPORT", "page": 1, "text": "\n".join(lines)}]
+
+  chunks = split_by_size(pages)
+
+  assert len(chunks) > 1
+
+  for chunk in chunks:
+    assert year_line in chunk["text"]
