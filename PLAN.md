@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 2, part 5
+**We are here:** Step 2 is done. Next is Step 3, part 1
 
 ---
 
@@ -30,7 +30,7 @@ Cut the text into pieces that are easy to search.
 - [x] 2. Start simple: one page = one piece, skipping blank pages
 - [x] 3. Try smaller pieces, where neighbours share a few lines, including from one page to the next
 - [x] 4. Check how often tables get cut in half, and find a way to keep the years with their numbers
-- [ ] 5. Write the tests that are still missing: text from one report never ends up in another, and neighbouring pages share lines
+- [x] 5. Write the tests that are still missing: text from one report never ends up in another, and neighbouring pages share lines
 
 **Done when:** there are at least two ways of splitting to compare in Step 3.
 

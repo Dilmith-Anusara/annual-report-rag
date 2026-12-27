@@ -64,3 +64,25 @@ def test_split_by_size_copies_the_latest_years():
 
   for chunk in chunks:
     assert year_line in chunk["text"]
+
+def test_split_by_size_never_mixes_reports():
+  pages = [
+    {"report": "AMCOR", "page": 1, "text": "Amcor sells packaging."},
+    {"report": "AMD", "page": 1, "text": "AMD sells computer chips."},
+  ]
+
+  chunks = split_by_size(pages)
+
+  assert len(chunks) == 2
+  assert "Amcor" not in chunks[1]["text"]
+
+def test_split_by_size_shares_lines_between_pages():
+  pages = [
+    {"report": "AMD", "page": 1, "text": "Sales went up because"},
+    {"report": "AMD", "page": 2, "text": "we sold more chips."},
+  ]
+
+  chunks = split_by_size(pages)
+
+  assert len(chunks) == 2
+  assert "Sales went up because" in chunks[1]["text"]
