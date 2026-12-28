@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 2 is done. Next is Step 3, part 1
+**We are here:** Step 3, part 2
 
 ---
 
@@ -37,9 +37,9 @@ Cut the text into pieces that are easy to search.
 ## Step 3: Search
 Find the right page for a question.
 
-- [ ] 1. Search by matching words
+- [x] 1. Search by matching words, and measure how often it finds the right page for the 30 questions. This is the first score to beat
 - [ ] 2. Search by meaning: learn how it works, and test whether we need a vector database
-- [ ] 3. Measure how often each finds the right page for the 30 questions
+- [ ] 3. Measure search by meaning in the same way, and compare the two
 - [ ] 4. Try combining them, and compare the ways of splitting, including different chunk sizes and numbers of shared lines
 - [ ] 5. Test whether the user needs to choose a company
 - [ ] 6. Pick the best one and write tests
@@ -96,3 +96,4 @@ Make a website people can use.
 | 2026-12-26 | In Step 3 part 4, also compare chunk sizes and numbers of shared lines | 400 tokens and 5 shared lines are only starting guesses |
 | 2026-12-26 | In Step 3 part 2, also test whether we need a vector database | The student asked, and about 3,000 chunks may be few enough to search without one |
 | 2026-12-26 | Named the missing tests in Step 2 part 5 | The review of part 3 showed that these two things work on our reports, but no automatic test protects them |
+| 2026-12-27 | In Step 3, measure already in part 1 | Then every later idea has a first score to beat |
