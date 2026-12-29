@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, part 2
+**We are here:** Step 3, part 3
 
 ---
 
@@ -38,9 +38,9 @@ Cut the text into pieces that are easy to search.
 Find the right page for a question.
 
 - [x] 1. Search by matching words, and measure how often it finds the right page for the 30 questions. This is the first score to beat
-- [ ] 2. Search by meaning: learn how it works, and test whether we need a vector database
+- [x] 2. Search by meaning: learn how it works, test whether we need a vector database, and store the chunks in one (Chroma)
 - [ ] 3. Measure search by meaning in the same way, and compare the two
-- [ ] 4. Try combining them, and compare the ways of splitting, including different chunk sizes and numbers of shared lines
+- [ ] 4. Try to improve the search: combine both searches, try a different embedding model, and try a second model that reads the question and a chunk together (a reranker). Also compare the ways of splitting, including different chunk sizes and numbers of shared lines
 - [ ] 5. Test whether the user needs to choose a company
 - [ ] 6. Pick the best one and write tests
 
@@ -97,3 +97,5 @@ Make a website people can use.
 | 2026-12-26 | In Step 3 part 2, also test whether we need a vector database | The student asked, and about 3,000 chunks may be few enough to search without one |
 | 2026-12-26 | Named the missing tests in Step 2 part 5 | The review of part 3 showed that these two things work on our reports, but no automatic test protects them |
 | 2026-12-27 | In Step 3, measure already in part 1 | Then every later idea has a first score to beat |
+| 2026-12-29 | In Step 3 part 2, use the vector database Chroma | Our own search is fast enough, but the student wants to learn a vector database |
+| 2026-12-29 | In Step 3 part 4, also try a different embedding model and a reranker | The student saw that wrong pages can score higher than the right one, and asked about a different embedding technique |

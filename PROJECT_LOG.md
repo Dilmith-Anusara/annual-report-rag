@@ -185,6 +185,14 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Also considered:** looking for the words "in millions" (only 100 of 357 rows of years have them on the same line).
 - **Known problem:** At least 9 of the 132 table chunks that get a copied line have a wrong or unrelated one. None of these pages holds evidence for the test questions.
 
+### D30. Use the vector database Chroma
+- **Date:** 2026-12-29
+- **Decided by:** Student
+- **Reason:** The student wants to learn how vector databases work. It is not needed for speed: our own search takes about 0.04 seconds for 3,038 chunks.
+- **Also considered:** keeping only our own search with NumPy, which is simpler and always exact.
+- **Why Chroma:** It is free, already installed, and runs on the laptop without a server or an account.
+- **Checked:** On the 30 test questions it gives the same 5 results as our own search for 29, and finds the right page for the same number of questions (10).
+
 ---
 
 # Part 2: Work log
@@ -441,3 +449,35 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Claude compared the words of the 22 questions that no version finds with their right pages, without the empty words. 14 of them share no rare word (on fewer than 100 pages) with the page. The other 8 share at least one, but other chunks score higher.
 - Reviewed part 1: there is a score for each version on both kinds of chunks (3 to 6 of 30), and we can explain most misses. Part 1 of Step 3 is done. No version is clearly the best, so nothing moves to a `.py` file yet.
 - The student agreed with the plan for part 2 (search by meaning). Committed part 1 (the word search notebook, the plan and this log).
+- Uploaded part 1 to GitHub and started part 2a. Claude tried the first cells before giving them to the student. The search model turns each text into 384 numbers. Similarity to "operate": "operating" 0.90, "operations" 0.88, "run" 0.72, "business" 0.66, "banana" 0.57. So unrelated words do not get 0, and only the order is useful.
+- Found a weakness to show the student: "Profits went up" is closer to "Profits went down" (0.85) than to "Net income increased" (0.83).
+- The student ran the comparisons in `07_meaning_search.ipynb` and got the same numbers as Claude. The student guessed that "Profits went up" would be closer to "Net income increased", and got the opposite (0.83 and 0.85). The student suspected the shared word "profits". Claude tested this: with "Costs went down" instead of "Profits went down", the similarity falls from 0.85 to 0.72, so the shared word does matter. Part 2a is done.
+- The model does notice direction a little: "Net income increased" gets 0.83 and "Net income decreased" 0.66. Years are harder: for a question about Boeing's net income in 2022, a text about 2022 gets 0.97 and one about 2021 still gets 0.90. The search could bring back the wrong year.
+- Claude tried the next cells: turning the 3,038 chunks into embeddings took 34 seconds, the saved file is 4.7 MB, and it loads back exactly the same. It goes in `data/`, which is not uploaded to GitHub.
+- The student turned all 3,038 chunks into embeddings and saved them in `data/chunk_embeddings.npy`. The file loads back the same. Part 2b is done.
+- The student explained that saved embeddings belong to the chunks they were made from, so they no longer match if the chunks change.
+- Claude tried the search by meaning before giving it to the student. For "What industry does AMCOR primarily operate in?" all 5 results are from Amcor, and the right page (5) is the fifth. The model's makers suggest adding a fixed sentence in front of each question; in a rough test on the 30 questions this made no clear difference (9 with it, 10 without), so it is left out.
+
+### 2026-12-29
+
+**Done**
+- Problem: `search_by_meaning` in the student's notebook gave only 1 result for each question instead of 5, always Amcor page 1. The cause was indentation: the lines that sort and return the results were inside the `for` loop, so the function stopped after the first chunk. The student will move them out of the loop.
+- Claude compared the results of its own run with the pages. For the Amcor question, the first result (page 55) also says "Amcor is a global leader in", so it holds the answer too, although only page 5 counts as right in FinanceBench. For the American Express question, the right page (45) is not in the first 5. One of the results (page 9) is about keeping colleagues, not card members.
+- The student fixed the indentation and now gets 5 results for each question, the same as Claude. Part 2c is done.
+- The student noticed that wrong pages score higher than the right one, and asked if a different embedding technique would help. Claude tried two ideas quickly outside the project. A reranker (a second model that reads the question and a chunk together) puts Amcor page 5 first for that question. But over all 30 questions neither idea helps yet: search by meaning alone finds 10, with the reranker 9 (choosing from 20 chunks) or 7 (from 50), and combined with word search 7. These are rough tests. A different embedding model was not tried.
+- Added a different embedding model and a reranker to part 4 of Step 3 in the plan.
+- Search by meaning is much better at finding the right company: 136 of 150 results, compared with 51 of 150 for the simplest word search. The name in the question matters: with "the company" instead of "AMCOR", the results come from four different companies.
+- One search takes about 0.04 seconds, comparing the question with all 3,038 chunks one by one.
+- The student measured one search: 0.042 seconds. So speed is not a reason for a vector database, but the student wants to use one to learn it (see D30).
+- The student explained embeddings as numbers made so that sentences with similar meanings are near each other.
+- Claude tried Chroma outside the project. Storing the 3,038 chunks took about 4 seconds and 69 MB. For one of the 30 questions its results are a little different from our own exact search. The likely reason is that Chroma uses a faster method that is not always exact.
+- The student stored the 3,038 chunks in Chroma. Part 2e-1 is done.
+- The student explained that the stored report name lets the search look only at one company's chunks.
+- Claude tried the next cells before giving them to the student. For the question "What was the net income in 2022?", the results come from three companies. When the search is limited to Boeing, all 5 are from Boeing. Limiting is an option for part 5 of Step 3, where we test whether the user should choose a company.
+- Problem: cell 14 of `07_meaning_search.ipynb` gave `AttributeError: 'dict' object has no attribute 'append'`. In cell 13, `result = {` was typed as `results = {`, so the list was replaced by a dictionary. The student asked Claude to correct it. Claude changed only that word and tested the three cells: they work.
+- After running the corrected cell again, the student got the expected results: Chroma gives the same 5 results as our own search for the Amcor question, and with the filter all results are from Boeing. Part 2e is done.
+- The student explained why the search finds Boeing page 27 ("net loss") for a question about "net income": both are about the same topic. The model gives them a similarity of 0.79, and "net income" and "banana" 0.53.
+- Reviewed part 2: the student can type a question, get the 5 closest chunks from our own search or from Chroma, and limit it to one report. Part 2 of Step 3 is done. The real score on the 30 questions comes in part 3.
+- Claude showed the smaller steps of part 3. Waiting for the student's agreement.
+- The student asked whether there are different embedding techniques and whether to try them after part 3. Yes: this is in part 4 of Step 3, once part 3 has given a score to beat.
+- Committed part 2 (the search by meaning notebook, the plan and this log) and started part 3.
