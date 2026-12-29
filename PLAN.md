@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, part 3
+**We are here:** Step 3, part 4e (we do this one before 4c and 4d)
 
 ---
 
@@ -39,10 +39,15 @@ Find the right page for a question.
 
 - [x] 1. Search by matching words, and measure how often it finds the right page for the 30 questions. This is the first score to beat
 - [x] 2. Search by meaning: learn how it works, test whether we need a vector database, and store the chunks in one (Chroma)
-- [ ] 3. Measure search by meaning in the same way, and compare the two
-- [ ] 4. Try to improve the search: combine both searches, try a different embedding model, and try a second model that reads the question and a chunk together (a reranker). Also compare the ways of splitting, including different chunk sizes and numbers of shared lines
+- [x] 3. Measure search by meaning in the same way, and compare the two
+- [ ] 4. Try to improve the search
+  - [x] 4a. Try different embedding models *(kept `bge-small` with 10 of 30. Granite found 12 and Qwen 13, and our rule asked for 15. Both can be tested again in part 6)*
+  - [x] 4b. Combine word search and search by meaning *(tested two ways, and both made the score worse, so we do not combine them)*
+  - [ ] 4c. Try a second model that reads the question and a chunk together (a reranker)
+  - [ ] 4d. Compare the ways of splitting: different chunk sizes, numbers of shared lines, whole pages, and adding the company and year to the text of each chunk
+  - [ ] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page
 - [ ] 5. Test whether the user needs to choose a company
-- [ ] 6. Pick the best one and write tests
+- [ ] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
 
 **Done when:** there is a results table and a choice based on it.
 
@@ -99,3 +104,8 @@ Make a website people can use.
 | 2026-12-27 | In Step 3, measure already in part 1 | Then every later idea has a first score to beat |
 | 2026-12-29 | In Step 3 part 2, use the vector database Chroma | Our own search is fast enough, but the student wants to learn a vector database |
 | 2026-12-29 | In Step 3 part 4, also try a different embedding model and a reranker | The student saw that wrong pages can score higher than the right one, and asked about a different embedding technique |
+| 2026-12-29 | In Step 3 part 4, also test adding the company and year to each chunk | The summary of a study on FinanceBench says that adding details about each chunk to its text helped the most. We do not know yet if it helps us |
+| 2026-12-29 | In Step 3 part 4, test one more embedding model (Qwen3 0.6B) | It has a much higher published score on FinanceBench than `bge-small` (75 against 62) and it should fit on the laptop |
+| 2026-12-29 | In Step 3 part 4, also test rewriting the question | Some right pages do not contain the question's key words, such as "quick ratio". In a small project on GitHub this helped the most |
+| 2026-12-29 | In Step 3 part 6, check the best methods on 21 new questions | We choose methods by their score on the same 30 questions, so the winner may only be lucky. New questions give a fairer check |
+| 2026-12-29 | In Step 3 part 4, do 4e (rewrite the question) before 4c and 4d | All four embedding models miss the same 14 questions, and some of the right pages do not contain the question's words. A small reranker did not help in a rough test |

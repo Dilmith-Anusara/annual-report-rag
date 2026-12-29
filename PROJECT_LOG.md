@@ -193,6 +193,71 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Why Chroma:** It is free, already installed, and runs on the laptop without a server or an account.
 - **Checked:** On the 30 test questions it gives the same 5 results as our own search for 29, and finds the right page for the same number of questions (10).
 
+### D31. Which embedding models to test
+- **Date:** 2026-12-29
+- **Decided by:** Student asked to try other embedding techniques, Claude suggested the models, student agreed to the plan
+- **To test:** `BAAI/bge-base-en-v1.5` (438 MB), a bigger version of our model, and `BatuhanECB/FinModernBERT-embed-large-v1` (1.6 GB), trained on financial text. Its makers say they removed text that overlaps with finance test sets, including FinanceBench.
+- **Not used:** `Snorkeler/BGE-Finetuned-FinBench`. Its page shows a training set of 150 examples with at least 17 FinanceBench questions in the examples it prints. The free FinanceBench set also has 150 questions, so it was almost certainly trained on our test. Its score would not be fair.
+- **Not used:** `Xeolus/fin_embed_large`. It was trained on about 50 annual reports of S&P 500 companies, without saying which ones. Ours could be among them.
+- **Kept for later:** `Qwen/Qwen3-Embedding-0.6B` (1.2 GB), if the others do not help.
+
+### D32. Keep the list of embedding models short
+- **Date:** 2026-12-29
+- **Decided by:** Student asked how people in industry choose instead of testing a big list, Claude suggested the change, student asked Claude to put it in the notebook
+- **Replaces:** the list of models to test in D31.
+- **Decision:** Test one last model, `ibm-granite/granite-embedding-small-english-r2` (95 MB), and leave out `FinModernBERT-embed-large-v1`.
+- **Reason:** People usually remove most models by their limits, then test only a few on their own questions. FinModernBERT is a 1.6 GB download and its own page says it is weak on tables. Granite is small and its makers tested it on tables.
+- **Rule, set before seeing Granite's score:** change the model only if a new one finds 15 or more of the 30 questions. Otherwise keep `bge-small-en-v1.5` (10 of 30). A gain of 1 or 2 can be luck.
+- **Also considered:** testing `Alibaba-NLP/gte-modernbert-base` (298 MB) and `Qwen/Qwen3-Embedding-0.6B` (1.2 GB) too.
+
+### D33. Keep the embedding model bge-small
+- **Date:** 2026-12-29
+- **Decided by:** the rule in D32, which Claude suggested and the notebook states
+- **Reason:** Granite finds 12 of the 30 questions, `bge-small` and `bge-base` find 10. The rule asked for 15 or more. Granite finds 4 questions that `bge-small` misses and misses 2 that it finds. A difference like this, or bigger, happens by luck about 2 times in 3.
+- **Also considered:** changing to Granite anyway. It has the best score and the smallest file, so it can be tested once more in part 6 with the best search method.
+
+### D34. Test one more embedding model, Qwen3-Embedding-0.6B, and add question rewriting to the plan
+- **Date:** 2026-12-29
+- **Decided by:** Student, after asking for a web search and asking why Qwen. Claude suggested both.
+- **Replaces:** the part of D32 that says Granite is the last model to test. The rule of D32 stays: change the model only if it finds 15 or more.
+- **Reason:** Qwen has the best published FinanceBench score (75) among the models that are easy to use here: 1.2 GB, Apache 2.0 licence, no account.
+- **Also considered:** EmbeddingGemma-300m (78, needs an account and accepting terms), EmbeddingGemma-2 (76, also has image and sound parts), Snowflake arctic-embed-l-v2.0 (76, 2.3 GB).
+- **Only one more model:** each extra model gives luck another chance to look like a real improvement.
+
+### D35. Keep bge-small after testing Qwen
+- **Date:** 2026-12-29
+- **Decided by:** the rule in D32, kept in D34
+- **Reason:** Qwen finds 13 of the 30 questions and the rule asked for 15 or more. It finds 4 questions that `bge-small` misses and misses 1 that it finds. If the two models were equally good, a difference this big or bigger would still happen about 3 times in 8.
+- **What we do not know:** Qwen may really be a little better. 30 questions are too few to tell.
+- **Also considered:** changing to Qwen anyway. It is about 9 times the file size of `bge-small`. It can be tested again in part 6 with the best search method.
+
+### D36. Check the best methods on new questions in part 6
+- **Date:** 2026-12-29
+- **Decided by:** Claude suggested it, student agreed
+- **Reason:** We compare many methods on the same 30 questions, so the best score may partly be luck. Questions that played no part in the choice give a fairer check.
+- **Which questions:** 21 FinanceBench questions, 3 on each of 7 annual reports we have not used: 3M 2022, AES 2022, Best Buy 2023, CVS Health 2022, Johnson & Johnson 2022, Pfizer 2021 and Verizon 2022.
+- **Limit:** 21 questions are still few, so a small difference can still be luck.
+
+### D37. Do not combine word search with search by meaning
+- **Date:** 2026-12-29
+- **Decided by:** the test results. Claude had said before the test that we move on if neither way beats search by meaning alone.
+- **Reason:** Right page in the best 5, out of 30 questions:
+
+| Model | Alone | Fixed places (3 + 2) | Shared ranking |
+|---|---|---|---|
+| `bge-small` | 10 | 7 | 7 |
+| Qwen | 13 | 9 | 10 |
+
+- **Likely reason:** our word search is much weaker (6 of 30) and often picks the wrong company, so it pushes out good results.
+- **Also considered:** giving word search less weight. Not tested: trying many weights on the same 30 questions could find one that is only lucky.
+- **May look at again:** in part 5, if the search is limited to one company, word search can no longer pick the wrong one.
+
+### D38. Rewrite the question before testing a reranker
+- **Date:** 2026-12-29
+- **Decided by:** Claude suggested it, student agreed
+- **Reason:** All four embedding models miss the same 14 questions. For some of them the question's words, such as "quick ratio", are not on the right page. In a small FinanceBench project on GitHub, rewriting the question helped the most.
+- **Also considered:** testing the reranker first, as planned. In Claude's rough tests with `bge-small`, a small reranker found 9 and 7 of 30, not more than the 10 we have. A stronger one is tested later.
+
 ---
 
 # Part 2: Work log
@@ -481,3 +546,47 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Claude showed the smaller steps of part 3. Waiting for the student's agreement.
 - The student asked whether there are different embedding techniques and whether to try them after part 3. Yes: this is in part 4 of Step 3, once part 3 has given a score to beat.
 - Committed part 2 (the search by meaning notebook, the plan and this log) and started part 3.
+- The student measured search by meaning (Chroma, smaller chunks): the right page is in the best 5 for 10 of the 30 questions. The best word search with smaller chunks finds 6.
+- Claude compared the two lists. Both find 3 of the same questions, word search alone finds 3 more, and search by meaning alone finds 7 more. Together they find 13. The best 10 results of search by meaning alone find 11. Search by meaning looks better, but a difference of 7 to 3 can still be luck (about 1 chance in 6).
+- Right pages found by search by meaning: Boeing 5 of 7, Amcor 2 of 4, AMD 2 of 7, American Express 1 of 7, PepsiCo 0 of 5.
+- Claude tested leaving out the pages after the signatures (exhibits such as contracts and pension rules), which are 1,241 of the 3,038 chunks. The score stays at 10 and 6, so this idea is dropped for now.
+- Part 3 of Step 3 is done. Looked up other free embedding models for part 4: bigger general models (such as `bge-base-en-v1.5` and Qwen3-Embedding-0.6B) and community models trained on financial text. One finance model, `BGE-Finetuned-FinBench`, may have been trained on questions like our test questions. That would make its score unfair, so its training data must be checked before using it.
+- Claude showed the plan for part 4 and is waiting for the student's agreement.
+- The student agreed with the plan for part 4. Started part 4a (other embedding models).
+- Checked the training data of the finance models before downloading anything. F: has 44 GB free.
+- Decided which embedding models to test (see D31).
+- The measuring code is needed in every experiment of part 4, so it moves from the notebooks into `learning/measure.py` with its own tests. Claude tried it outside the project: 3 tests pass, and they fail when the page numbers are counted from 0 or the report is not checked.
+- The student asked for a faster way: the whole experiment in one notebook instead of one cell at a time. At the student's request, Claude created `08_embedding_models.ipynb`, which tests all three models with the same chunks and questions. The student is running it.
+- Checked the code before running it on the new models. With `bge-small` it finds the same 10 questions as `07_meaning_search`. Found one problem: FinModernBERT counts the many spaces in our tables as tokens, so 357 of the 3,038 chunks were too long for it (limit 512). With the extra spaces removed, only 1 chunk is slightly too long. The notebook removes them for all models.
+- `learning/measure.py` has not been created yet. The notebook has its own copy of the two checking functions.
+- The student asked if there are other suitable models. Claude checked the sizes and licences of 11 free models. Good options for this laptop: `ibm-granite/granite-embedding-small-english-r2` (95 MB), `Alibaba-NLP/gte-modernbert-base` (298 MB) and `Qwen/Qwen3-Embedding-0.6B` (1.2 GB). Suggested adding the first two to the test. Left out: models that need their makers' own code or an approval, or that may not be used commercially.
+- First results of `08_embedding_models.ipynb`, run by the student: `bge-small-en-v1.5` finds 10 of 30 and `bge-base-en-v1.5` (about 3 times bigger file, 768 numbers instead of 384) also finds 10 of 30. A bigger model from the same family did not help on our questions. The finance model is still downloading.
+- The student switched off the finance model in the notebook. At the student's request, Claude changed `08_embedding_models.ipynb` to test Granite instead (see D32): the Granite cell, the comparison table and three text cells. The results for the first two models were not touched.
+- Added a new idea to part 4 of the plan: put the company and year in the text of each chunk. Claude read only the search summary of the study behind it, not the study itself.
+- Paused because the laptop has to be turned off. Granite was about two thirds downloaded, so Claude switched to a download that can continue later. The changed notebook cells have not been tested or run yet. Next: finish the download, test the cells on a small sample, then the student runs the notebook.
+- After the restart, Claude finished downloading Granite and checked that the file is complete. The new Granite cell and comparison table work on a small sample (60 chunks and 3 questions). This only shows that the code runs. It says nothing about Granite's real score, because finding a page among 60 chunks is much easier than among 3,038.
+- The student ran the whole `08_embedding_models.ipynb`. Right page in the best 5: `bge-small` 10, `bge-base` 10, Granite 12 of 30. We keep `bge-small` (see D33). Part 4a is done.
+- 7 questions are found by all three models and 15 by none of them. Granite by report: Boeing 5 of 7, Amcor 2 of 4, AMD 2 of 7, American Express 1 of 7, PepsiCo 2 of 5.
+- Claude checked whether pages full of numbers explain the misses. They do not: such pages are the right pages for 6 of the 15 missed questions, and for 7 of the 15 that at least one model found.
+- The student asked for a web search for good models for financial reports before moving on. Claude used the public MTEB results and a finance benchmark by VAGO Solutions. Both include a FinanceBench test with 150 questions. Scores from 0 to 100 (nDCG@10): EmbeddingGemma-300m 78, EmbeddingGemma-2 76, Snowflake arctic-embed-l-v2.0 76, Qwen3-Embedding-0.6B 75, FinModernBERT 71, Granite R2 (the bigger version) 71, `bge-base` 68, `bge-small` 62, Granite small 62, FinLang investopedia (a finance model made from `bge-base`) 50.
+- What this shows: a finance model is not always better for our kind of question. What it does not show: how these models do on our chunks. The VAGO test lists only 145 pieces of text to search, and we have 3,038. In our own test `bge-base` was not better than `bge-small`, although it scores 6 points higher in MTEB.
+- Three small projects on GitHub also measure search on FinanceBench. One reports that rewriting the question with an AI model helped most. Another reports that adding the company and year to each chunk does not help when the search is already limited to one report. We have not tested either.
+- Claude suggested testing one more model, `Qwen3-Embedding-0.6B`, which D31 kept for later. Waiting for the student's answer.
+- Claude downloaded Qwen3-Embedding-0.6B and checked that the file is complete. Added it to `08_embedding_models.ipynb`, with the question instruction from its makers. The new cell works on a small sample (111 chunks and 3 questions). It uses about 1.5 GB of GPU memory, and at the speed of the sample all 3,038 chunks should take about 3.5 minutes. The real score is not known yet: the student runs the notebook.
+- Before seeing Qwen's score, the student guessed 15 and Claude guessed 13.
+- The student ran the Qwen cell: 13 of 30. We keep `bge-small` (see D35). Part 4a is done.
+- All four models find the same 7 questions, and all four miss the same 14. Qwen is the only one that finds the question about PepsiCo's geographies. Qwen by report: Boeing 6 of 7, PepsiCo 3 of 5, AMD 2 of 7, Amcor 1 of 4, American Express 1 of 7.
+- The student suggested changing to Qwen because it has the best score. Claude disagreed with deciding it now: the result is below the rule set before the test, and the gap can be luck. Qwen is kept in the test, next to `bge-small`, in part 4b.
+- Claude suggested a fairer final check for part 6: test the best methods on new questions from reports we have not used. FinanceBench has 7 other annual reports with 3 questions each (21 questions). Waiting for the student's answer.
+- The student asked Claude to create `09_combine_searches.ipynb` and wants to type the new code. Claude filled in only the code copied from notebooks 06 and 08 and left the new cells empty. Claude tested the code for the first step outside the project: it finds 6 with word search and 10 with search by meaning, the same as before.
+- The student typed and ran step 1 of `09_combine_searches.ipynb` (all chunks in order for each question). It finds 6 with word search and 10 with search by meaning, the same as in notebooks 06 and 07.
+- The student explained why a chunk in 8th place in both searches can be worth keeping: both searches rate it well, not just one. This is the idea behind the shared ranking.
+- The student added Qwen to `09_combine_searches.ipynb` and saved its embeddings in `data/qwen_embeddings.npy`. It finds 13, the same as in notebook 08.
+- Problem: a test by Claude stopped with "Insufficient system resources" (WinError 1450). The laptop had about 0.6 GB of free RAM, and 3.8 of 4 GB of GPU memory was in use. Two notebooks were loaded, each reserving about 4.8 GB. The likely fix is to restart notebook 08, which is not needed now. Claude tested the code for the fixed places with small made-up lists instead, so its real score is not known yet.
+- At the student's request, Claude added the two cells for the fixed places to `09_combine_searches.ipynb`. They have not been run yet.
+- The student ran the fixed places in `09_combine_searches.ipynb` (3 results from search by meaning, 2 from word search). Both scores go down: `bge-small` from 10 to 7, Qwen from 13 to 9. Before the run, the student expected both to go up, and Claude guessed 11 and 12.
+- Claude checked why. All 9 lost questions had the right page in 4th or 5th place of the search by meaning, which are the places given away. Only 1 question is gained for each model. The first 2 results of word search have the right page for only 2 of the 30 questions, and 39 of those 60 results are from the wrong company.
+- Restarting notebook 08 freed the memory: the free reserve went from about 1.6 GB to 5.9 GB, and the test that failed before now runs.
+- At the student's request, Claude added the two cells for the shared ranking to `09_combine_searches.ipynb`. The student has not run them yet.
+- The student ran the shared ranking: `bge-small` 7 and Qwen 10, both lower than alone (10 and 13). `bge-small` gains 1 question and loses 4, Qwen gains 2 and loses 5. We do not combine the searches (see D37). Part 4b is done.
+- Committed and pushed notebooks 07, 08 and 09, the plan and this log at the student's request, then started part 4e (rewrite the question).
