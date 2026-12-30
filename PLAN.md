@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, part 4e (we do this one before 4c and 4d)
+**We are here:** Step 3, part 4c
 
 ---
 
@@ -45,7 +45,7 @@ Find the right page for a question.
   - [x] 4b. Combine word search and search by meaning *(tested two ways, and both made the score worse, so we do not combine them)*
   - [ ] 4c. Try a second model that reads the question and a chunk together (a reranker)
   - [ ] 4d. Compare the ways of splitting: different chunk sizes, numbers of shared lines, whole pages, and adding the company and year to the text of each chunk
-  - [ ] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page
+  - [x] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page *(best so far: Qwen with rewriting finds 17 of 30)*
 - [ ] 5. Test whether the user needs to choose a company
 - [ ] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
 

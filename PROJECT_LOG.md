@@ -258,6 +258,22 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** All four embedding models miss the same 14 questions. For some of them the question's words, such as "quick ratio", are not on the right page. In a small FinanceBench project on GitHub, rewriting the question helped the most.
 - **Also considered:** testing the reranker first, as planned. In Claude's rough tests with `bge-small`, a small reranker found 9 and 7 of 30, not more than the 10 we have. A stronger one is tested later.
 
+### D39. Use question rewriting, with Qwen, as the best method so far
+- **Date:** 2026-12-30
+- **Decided by:** the rule set before the test (15 or more of 30)
+- **Results:** right page in the best 5, out of 30 questions:
+
+| What we search with | `bge-small` | Qwen |
+|---|---|---|
+| Old question | 10 | 13 |
+| Replace (only the new words) | 14 | 17 |
+| Add (old question and new words) | 11 | 17 |
+
+- **Replaces:** D35 (keep `bge-small`). Qwen with rewriting is the first method that passes the rule.
+- **Replace or Add:** not decided. Both find 17 with Qwen. Compared with the old question, Replace gains 8 and loses 4, Add gains 6 and loses 2. Both go to the check on new questions in part 6.
+- **What we do not know:** this can still be partly luck. We have tried many methods on the same 30 questions, and Gemini may write other words next time.
+- **Cost:** every question needs one extra request to Gemini, about 2 seconds, and counts towards the free daily limit.
+
 ---
 
 # Part 2: Work log
@@ -590,3 +606,18 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - At the student's request, Claude added the two cells for the shared ranking to `09_combine_searches.ipynb`. The student has not run them yet.
 - The student ran the shared ranking: `bge-small` 7 and Qwen 10, both lower than alone (10 and 13). `bge-small` gains 1 question and loses 4, Qwen gains 2 and loses 5. We do not combine the searches (see D37). Part 4b is done.
 - Committed and pushed notebooks 07, 08 and 09, the plan and this log at the student's request, then started part 4e (rewrite the question).
+- The student created `learning/measure.py` and `tests/test_measure.py`. All 19 tests pass. In Claude's copies, the new tests fail when pages are counted from 0, when the report is ignored, and when more than the best 5 results count. Step 1 of part 4e is done.
+- Claude created `10_rewrite_questions.ipynb` with the setup filled in. The student types the new code. Claude tried the code outside the project on two missed questions. For the Amcor "quick ratio" question, Gemini (`gemini-3.5-flash-lite`) suggests words such as "Consolidated Balance Sheets", "Current Assets" and "Inventories". Only the question text is sent to Gemini, not the reports or the right answers.
+
+### 2026-12-30
+
+- The student typed and ran the first cells of `10_rewrite_questions.ipynb`. For the Amcor "quick ratio" question, 7 of the 8 terms Gemini suggests are on the right page. The page says "Short-term debt" where Gemini suggests "Short-term Borrowings".
+- The student found that "quick ratio" is not on the right page, and that Gemini lists the numbers needed to work it out.
+- The student explained how rewriting can hurt: a simple question can lose its meaning when it is replaced with technical words. Because of this, we test two ways: "replace" (only the new words) and "add" (the old question and the new words). Rule, set before seeing any score: use rewriting only if it finds 15 or more of 30.
+- Problem: rewriting stopped after 29 of 30 questions with "Server disconnected without sending a response". The connection to Gemini failed, not our code. Nothing was saved, because the code Claude gave saves the file only at the end. The 29 texts are still in the notebook's memory. Fix: a cell that continues with the missing question and then saves.
+- The student ran the extra cell, and all 30 rewritten questions are saved in `data/new_questions.json`. Claude checked them: none is empty, each names the right company, and they have 16 to 31 words. Some words are only guesses by Gemini, such as "Section 3.1" for an Amcor question.
+- Claude tested the search code for the rewritten questions outside the project. With the old questions it finds 10 (`bge-small`) and 13 (Qwen), the same as before, so the new code measures in the same way. The student runs it for the scores of the new questions.
+- The student ran the search with the rewritten questions: Replace finds 14 (`bge-small`) and 17 (Qwen), Add finds 11 and 17. The old questions still give 10 and 13. See D39. Part 4e is done.
+- With Qwen, rewriting finds 6 (Replace) and 4 (Add) of the 14 questions that all four models missed before. The student's worry was right: "What drove operating margin change" is lost with Replace and kept with Add.
+- Claude checked how far down the list the right page is, with Qwen. In the best 5, 10 and 20 results: old question 13, 17, 18; Replace 17, 21, 24; Add 17, 21, 23. So a reranker that looks at the best 20 can find at most 24 or 23. A simpler idea for Step 4 is to give Gemini the best 10 or 20 chunks instead of 5. Not tested yet.
+- Committed and pushed `measure.py`, its tests, notebook 10, the plan and this log at the student's request, then started part 4c (reranker).
