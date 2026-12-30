@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, review of part 4
+**We are here:** Step 3, review of part 5
 
 ---
 
@@ -40,13 +40,17 @@ Find the right page for a question.
 - [x] 1. Search by matching words, and measure how often it finds the right page for the 30 questions. This is the first score to beat
 - [x] 2. Search by meaning: learn how it works, test whether we need a vector database, and store the chunks in one (Chroma)
 - [x] 3. Measure search by meaning in the same way, and compare the two
-- [ ] 4. Try to improve the search
+- [x] 4. Try to improve the search
   - [x] 4a. Try different embedding models *(kept `bge-small` with 10 of 30. Granite found 12 and Qwen 13, and our rule asked for 15. Both can be tested again in part 6)*
   - [x] 4b. Combine word search and search by meaning *(tested two ways, and both made the score worse, so we do not combine them)*
   - [x] 4c. Try a second model that reads the question and a chunk together (a reranker) *(found 19 and 18 of 30 instead of 17, and our rule asked for 20, so we do not use it)*
-  - [x] 4d. Compare the ways of splitting: one chunk per page in the results, whole pages, and bigger chunks (800 tokens) *(all found 18 or 19 of 30 instead of 17, and our rule asked for 20, so we keep chunks of 400 tokens)*
-  - [x] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page *(best so far: Qwen with rewriting finds 17 of 30)*
+  - [x] 4d. Compare the ways of splitting: one chunk per page in the results, whole pages, and bigger chunks (800 tokens) *(all found 18 or 19 of 30 instead of 17, and our rule asked for 20, so we keep chunks of 400 tokens. We do show only one chunk per page, because that can never lose a page: 19 of 30)*
+  - [x] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page *(Qwen with rewriting finds 17 of 30, and 19 with one chunk per page, the best so far)*
 - [ ] 5. Test whether the user needs to choose a company
+  - [x] 5a. Search only in the right company's report (a filter) *(finds 19 and 19 of 30, the same as without the filter)*
+  - [x] 5b. Take the company name out of the questions, and search with and without the filter *(7 of 30 without the filter and 14 with it, so the app asks the user to choose a company)*
+  - [x] 5b, extra test: give Gemini the name of the chosen company when the question does not have it *(17 of 30 instead of 14, exactly what our rule asked for, so we use it and check it again in part 6)*
+  - [x] 5c. Try word search again, with the filter *(together with search by meaning, in a shared ranking, it finds 22 of 30 instead of 17, and our rule asked for 20, so we use it)*
 - [ ] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
 
 **Done when:** there is a results table and a choice based on it.
@@ -56,7 +60,7 @@ Get a correct answer with a page number.
 
 - [ ] 1. Send a question and the pages found to Gemini
 - [ ] 2. Tell it to use only those pages, and to say "not found" if the answer is not there
-- [ ] 3. Check that the page numbers it gives are right
+- [ ] 3. Check that the page numbers it gives are right. Many chunks start with the last lines of the page before, but only carry the number of their own page, so mark which page each part came from, and test if Gemini then gives the right page
 - [ ] 4. Experiment: can Gemini read the pie chart on American Express page 6 correctly? If yes, add what it reads to that page's text
 - [ ] 5. Write tests
 
@@ -110,3 +114,6 @@ Make a website people can use.
 | 2026-12-29 | In Step 3 part 6, check the best methods on 21 new questions | We choose methods by their score on the same 30 questions, so the winner may only be lucky. New questions give a fairer check |
 | 2026-12-29 | In Step 3 part 4, do 4e (rewrite the question) before 4c and 4d | All four embedding models miss the same 14 questions, and some of the right pages do not contain the question's words. A small reranker did not help in a rough test |
 | 2026-12-30 | In Step 3 part 4d, test one chunk per page, and do not test adding the company and year or other numbers of shared lines | For 12 to 15 of the 30 questions the best 5 hold the same page more than once. Only 3 to 7 of the 150 best results come from the wrong company, so adding the company cannot help much. Fewer tests leave less room for luck |
+| 2026-12-30 | In Step 4 part 3, also test how to give the right page number for lines shared from the page before | The review of Step 3 part 4 found a chunk labelled page 50 whose answer is really on page 49. 1,199 of the 3,038 chunks start with lines from the page before |
+| 2026-12-30 | In Step 3 part 5b, also test giving Gemini the name of the chosen company | Without company names we find 14 of 30 in the right report, and 19 with them. The app knows the name once the user chooses a company |
+| 2026-12-30 | Use word search again, together with search by meaning | We dropped it in part 4b. With rewritten questions and only the chosen company's report it helps: 22 of 30 instead of 17 |

@@ -324,6 +324,57 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **An exception to the rule in D42:** 19 is below 20. The rule protects against luck, and here the gain does not depend on luck.
 - **Known weak point:** only one piece of each page is kept. In Step 4 we test giving Gemini the whole page.
 
+### D45. Mark which page each part of a chunk came from
+- **Date:** 2026-12-30
+- **Decided by:** Student. The student said a chunk should show the page its text is really on, Claude turned this into three options, and the student chose this one
+- **What:** when we send a chunk to Gemini in Step 4, the lines shared from the page before get that page's number, and the rest gets its own page number.
+- **Reason:** 1,199 of the 3,038 chunks start with lines from the page before, so one page number for each chunk can be wrong. The marks are not used in the search, so the search scores stay valid.
+- **Also considered:** no longer sharing lines between pages (cuts sentences and tables that continue on the next page, and the search must be measured again), and giving Gemini the whole page (the shared lines are not on that page, so the answer could be lost).
+- **Not tested yet:** if Gemini uses the marks and gives the right page. We test this in Step 4 part 3.
+
+### D46. How to test whether the user needs to choose a company
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested, student agreed
+- **To test:** 5a search only in the right company's report (a filter), 5b questions without the company name, with and without the filter, 5c word search with the filter.
+- **Rules, set before seeing any score:** the app asks the user to choose a company if the filter finds at least 3 more of the questions without names. If not, choosing is optional. Word search is added only if it finds at least 3 more than the filter alone.
+- **Reason for 5b:** all 30 questions name the company, so they cannot show what happens when a user leaves the name out.
+- **Reason for 5c:** word search was dropped in D37 because it often found the wrong company, and a filter removes that problem.
+
+### D47. The app asks the user to choose a company
+- **Date:** 2026-12-30
+- **Decided by:** the rule in D46, which the student agreed to before seeing any score
+- **Reason:** for questions without a company name, the best score is 7 of 30 when searching all reports and 14 when searching only the right one. That is 7 more, and the rule asked for at least 3.
+- **When the question names the company:** the filter changes nothing (19 and 19).
+- **Also considered:** making the choice optional.
+
+### D48. Also test giving Gemini the name of the chosen company
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested, student agreed
+- **Reason:** in the right report we find 19 of 30 with company names and only 14 without. If the user chooses a company, the app knows the name and can give it to Gemini.
+- **Rule, set before seeing any score:** use it if the best score is 17 or more.
+
+### D49. Give Gemini the name of the chosen company
+- **Date:** 2026-12-30
+- **Decided by:** the rule in D48, which the student agreed to before seeing any score
+- **Reason:** the best score goes from 14 to 17 of 30, and the rule asked for 17.
+- **How sure we are:** not very. 17 is exactly on the limit. With Replace it gains 9 questions and loses 6, so part of the difference can be luck. We check it again on the new questions in part 6.
+
+### D50. Combine word search with search by meaning, using the shared ranking
+- **Date:** 2026-12-30
+- **Decided by:** the rule in D46, which the student agreed to before seeing any score
+- **Replaces:** D37. What changed since then: we search only the chosen company's report, and Gemini rewrites the question first.
+- **Reason:** right page in the best 5, out of 30 questions, with the company name given to Gemini:
+
+| Search | Replace | Add |
+|---|---|---|
+| Meaning only | 17 | 16 |
+| Words only | 18 | 16 |
+| Fixed places (3 + 2) | 15 | 17 |
+| Shared ranking | 22 | 20 |
+
+- **Rule:** at least 20. The shared ranking passes, fixed places do not.
+- **How sure we are:** it loses no question that search by meaning found, and with two other sets of rewritten questions (Replace) it finds 21 and 21. But we tried several ways on the same 30 questions, so we check it on the new questions in part 6.
+
 ---
 
 # Part 2: Work log
@@ -682,3 +733,26 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - One chunk per page is a special case: it can never lose a right page. Every page in the old best 5 is also in the new best 5, and the free places go to new pages. In our test it gains 2 questions and loses 0, with the same amount of text. Claude should have seen this before setting the rule. Claude suggested using it anyway and is waiting for the student's decision.
 - Its weak point: only one piece of the page is kept. In the questions it finds, that piece holds on average 82% (Replace) and 77% (Add) of the words of the evidence, and the whole page holds all of them. So in Step 4 Gemini could get the whole page of each result.
 - Committed and pushed notebooks 11 and 12, the plan and this log at the student's request, then started the review of part 4.
+- Review of Step 3 part 4 on real results (Qwen, rewriting, one chunk per page). Claude looked at the 7 questions that nothing in notebook 12 found:
+  - 2 of them did find the answer, on a page that FinanceBench does not list: American Express tax rate (page 146) and PepsiCo restructuring costs (pages 64 and 79). The chunks themselves hold the numbers. The score stays 19, because only these 7 questions were checked this way.
+  - 5 are real misses: Amcor acquisitions, AMD customer concentration, American Express geographies, Boeing customers and PepsiCo legal battles. Their right pages are at place 33 or lower, or not in the results at all.
+- Problem found in the review: a chunk can start with the last 5 lines of the page before, but it only carries the number of its own page. Example: a chunk labelled American Express page 50 holds the tax rate sentence that is printed on page 49. 1,199 of the 3,038 chunks start with lines from the page before. An answer from those lines would show the wrong page. Not fixed yet, added to Step 4 part 3 in the plan.
+- Finished the review of Step 3 part 4. The student chose how to fix the page numbers (see D45). Part 4 is done, and Claude showed the plan for part 5.
+- Started Step 3 part 5. Claude created `13_choose_company.ipynb` with the known code. The student types the new code.
+- Part 5a: the student typed the filter and ran it. Searching only in the right company's report finds 19 (Replace) and 19 (Add), the same as searching all the reports.
+- Why nothing changed: only 2 (Replace) and 4 (Add) of the 30 questions had a wrong company in the best 5. Where the right page was already found, it only moved up (question 8, Add: from place 3 to 1). In the other two (questions 14 and 15, Add) the right page is too far down.
+- Part 5b: the student took the company names out of the 30 questions and let Gemini rewrite three of them. Gemini made up a company each time: "Apple Inc." twice and "Acme Corp" once. Claude saw the same in its own test (Apple four times out of five).
+- Likely cause: our instructions say "Keep the company name and the year", also when the question has no company name. Claude tested one extra line, "If the question does not name a company, do not add a company name." With it, Gemini made up no company in 13 tries (11 different questions).
+- Before seeing any score, made the rule of D46 more exact: we compare the better score (Replace or Add) without the filter to the better score with the filter.
+- Problem in 5b: the student added the new line to the instructions, but the cell was not run again before all 30 questions were rewritten, so the old instructions were used. 26 of the 30 lines have a made-up or guessed company name (25 Apple, 1 American Express).
+- After running the corrected cell, the three test questions had no made-up company. But the loop then loaded the old saved file instead of rewriting again ("Saved: 30" with no lines above it), because Claude's code continues from the file if it exists. The scores from this run (all reports 6 and 5, one report 16 and 13) use the wrong lines, so we do not use them for the decision. Next: save to a new file name and run again.
+- The student ran 5b again with a new file. All 30 lines are new and have no company name. Scores without company names: all reports 7 (Replace) and 6 (Add), one report 14 (Replace) and 11 (Add). The filter gains 7 and 5 questions and loses none.
+- Why: without names and without the filter, 105 (Replace) and 104 (Add) of the 150 best results come from the wrong company. With names it was 3 and 7.
+- The run with made-up company names found 6, 5, 16 and 13. So we have no proof that the made-up names hurt the score. The differences are 1 or 2 questions, which can be luck. We keep the new instruction line, because a made-up name could point to the wrong report if we ever add that company.
+- At the student's request, Claude added the test of D48 to `13_choose_company.ipynb` and ran the same code outside the notebook.
+- Result of the extra test in 5b: with the company name given to Gemini, one report finds 17 (Replace) and 16 (Add). Without the name it was 14 and 11, and with the name in the question 19 and 19. All 30 rewritten lines have the right company name and no wrong one.
+- Seen in this test: a different wording from Gemini can change which questions are found, even when the total changes little.
+- Part 5c: at the student's request, Claude added word search with the filter to `13_choose_company.ipynb` and ran the same code outside the notebook. The shared ranking finds 22 (Replace) and 20 (Add), see D50.
+- Check of this result with other questions, shared ranking against meaning only: name typed in the question 21 against 19 (Replace) and 19 against 19 (Add), no company name at all 21 against 14 and 20 against 11, questions that are not rewritten 12 against 15. So word search helps only together with rewriting.
+- With the shared ranking and Replace, 8 questions are still missed: 1, 10, 12, 17, 19, 21, 26 and 27.
+- Committed and pushed notebook 13, the plan and this log at the student's request, then started the review of part 5.
