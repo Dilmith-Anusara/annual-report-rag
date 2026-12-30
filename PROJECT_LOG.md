@@ -433,6 +433,22 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Result:** asked three times each, 18 of 18 answers are right and 18 of 18 pages have the number. In 4b, 7 of the 23 pages it named did not.
 - **The check is a warning, not proof of a mistake:** numbers that are rounded or calculated are not on the page either.
 
+### D57. Use the numbers Gemini reads from the pie chart
+- **Date:** 2026-12-30
+- **Decided by:** a rule that Claude set before seeing any reply. The idea to add the numbers if they are right was already in the plan (Step 4, part 4d)
+- **What:** Gemini reads the pie chart on American Express page 6 from a picture of the page, and our app may use these numbers.
+- **Rule:** in all 3 rounds it reads the 4 percentages right, and it does not make up a number for the 4 slices that have a name but no number.
+- **Result:** 4 of 4 right in all 3 rounds, and no made-up numbers. Claude read the right numbers from the student's screenshot of the chart before asking Gemini, and the dollar amounts on pages 50, 56, 59 and 62 give the same percentages after rounding (35.6, 32.2, 18.1 and 13.8).
+- **What this does not show:** it is one clear chart with printed numbers. Charts without printed numbers are not tested.
+- **Not decided yet:** where to save the numbers. Claude suggests a separate small file, because changing the text of page 6 also changes 4 of the 7 chunks of pages 5 to 7, and their saved embeddings would no longer match.
+
+### D58. Save the chart numbers in a separate file, and put the Gemini code in its own file
+- **Date:** 2026-12-30
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** the chart numbers go into `data/chart_numbers.json`, and the code adds them when it sends that page to Gemini. This answers the open question of D57. The code that connects to Gemini and tries again when it is busy goes into `learning/gemini.py`, and both `rewrite.py` and `answer.py` use it.
+- **Reason:** the saved embeddings keep matching their chunks, and the code for trying again is written only once.
+- **Also considered:** adding the chart numbers to the page text in `data/pages.json`. Then the embeddings of 4 chunks would have to be made again.
+
 ---
 
 # Part 2: Work log
@@ -860,3 +876,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
   - Amcor quick ratio: Gemini says it improved, which is right, but calculates 0.61 and 0.65 instead of FinanceBench's 0.67 and 0.69. It mixed up the numbers of the two years. The check warns about these numbers.
   - American Express tax rate: "not found". That is true for the pages we sent. The answer is on pages 44, 49, 65 and 146, and we sent page 50 but not page 49. This is the known weak point of D53.
   - Boeing customers: the answer has "40%", which is not on the page it named (3) but on page 114, which we also sent. The check found this mistake.
+- Committed and pushed notebooks 17 and 18, the plan and this log at the student's request, then started part 4d.
+- Part 4d: the student sent a screenshot of the pie chart (36%, 32%, 18% and 14%). Claude created and ran `19_read_pie_chart.ipynb` at the student's request. Gemini passed the rule. See D57.
+- First look at a question about the chart (the share of International Card Services):
+  - Page 6 alone, without the chart numbers: "not found". With them: 18%, page 6. Asked once each.
+  - The 10 pages our search found, without the chart numbers: it says that the share cannot be worked out from these pages. With them: 18%, page 6, in 3 of 3 rounds.
+  - Our search found page 6 at place 4 without the chart numbers, because the words around the chart are about the same topic.
+- The last two cells of notebook 19 were added and run after the others. They used the pages and the first reply saved in the notebook, so the embedding model did not have to load again.
+- First look at a harder page, asked once: AES page 13 has 6 charts with 19 numbers. Gemini read all 19 right, compared with what Claude reads in the picture. But it left out the titles of the charts, so "2022: $5,013" does not say that it is revenue. For pages with more than one chart the prompt must also ask for the titles.
+- 21 of the 257 pages of the AES report have a picture that covers at least 10% of the page. Some are maps, and many are charts. Some of their numbers are also in tables on other pages. Of our 5 first reports, only American Express page 6 needs this.
+- The student agreed with the plan for part 4e and with D58.

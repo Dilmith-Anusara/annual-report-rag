@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 4, part 4d
+**We are here:** Step 4, part 4e
 
 ---
 
@@ -66,8 +66,11 @@ Get a correct answer with a page number.
 - [x] 4a. Get the first answer: send one question and the 10 whole pages found to Gemini
 - [x] 4b. Tell it to use only those pages, and to say "not found" if the answer is not there. Test this with questions that have no answer in the report
 - [x] 4c. Check that the page it names is one of the pages we sent, and that the numbers in the answer are on it
-- [ ] 4d. Experiment: can Gemini read the pie chart on American Express page 6 correctly? If yes, add what it reads to that page's text
-- [ ] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`
+- [x] 4d. Experiment: can Gemini read the pie chart on American Express page 6 correctly? *(yes, all 4 numbers in 3 of 3 rounds. We add them in 4e)*
+- [ ] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`. Add the chart numbers to page 6 of American Express
+  - [ ] `learning/gemini.py`: connect to Gemini, and try again when it is busy. Use it in `rewrite.py` too
+  - [ ] `learning/answer.py`: join the pages (with the chart numbers), ask, read the reply and check the page
+  - [ ] Tests for both, with a fake Gemini
 - [ ] 4f. Review Step 4 on real answers
 
 **Done when:** you choose a company, type a question, and get an answer with its page, or "not found".
@@ -126,3 +129,4 @@ Make a website people can use.
 | 2026-12-30 | Do not use word search after all | On the 21 new questions the shared ranking finds 11 and search by meaning only 12, so its high score on the first 30 questions was probably partly luck |
 | 2026-12-30 | In Step 4 part 1, test giving Gemini 5, 10 and 20 pages | The right page is in the best 5 for 29 of all 51 questions, and in the best 20 for 44. Gemini can read 20 pages, but we do not know if more pages give better answers |
 | 2026-12-30 | In Step 4, send whole pages to Gemini. Move the test of 5, 10 and 20 pages to Step 5 | Whole pages always have the right page number. And we can only compare answers after we decide how to mark them |
+| 2026-12-30 | In Step 4, add the chart numbers in part 4e instead of 4d | Gemini reads them correctly, but changing the page text would also change some chunks, so their saved embeddings would no longer match. The numbers can be added when we send the page to Gemini |
