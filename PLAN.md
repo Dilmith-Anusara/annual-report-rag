@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, review of part 5
+**We are here:** Step 3, part 6d
 
 ---
 
@@ -46,12 +46,17 @@ Find the right page for a question.
   - [x] 4c. Try a second model that reads the question and a chunk together (a reranker) *(found 19 and 18 of 30 instead of 17, and our rule asked for 20, so we do not use it)*
   - [x] 4d. Compare the ways of splitting: one chunk per page in the results, whole pages, and bigger chunks (800 tokens) *(all found 18 or 19 of 30 instead of 17, and our rule asked for 20, so we keep chunks of 400 tokens. We do show only one chunk per page, because that can never lose a page: 19 of 30)*
   - [x] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page *(Qwen with rewriting finds 17 of 30, and 19 with one chunk per page, the best so far)*
-- [ ] 5. Test whether the user needs to choose a company
+- [x] 5. Test whether the user needs to choose a company
   - [x] 5a. Search only in the right company's report (a filter) *(finds 19 and 19 of 30, the same as without the filter)*
   - [x] 5b. Take the company name out of the questions, and search with and without the filter *(7 of 30 without the filter and 14 with it, so the app asks the user to choose a company)*
   - [x] 5b, extra test: give Gemini the name of the chosen company when the question does not have it *(17 of 30 instead of 14, exactly what our rule asked for, so we use it and check it again in part 6)*
   - [x] 5c. Try word search again, with the filter *(together with search by meaning, in a shared ranking, it finds 22 of 30 instead of 17, and our rule asked for 20, so we use it)*
 - [ ] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
+  - [x] 6a. Get the 7 new reports and check that the page numbers match
+  - [x] 6b. Make the embeddings and rewrite the 21 questions
+  - [x] 6c. Run the check once *(search by meaning only finds 12 of 21, the shared ranking 11. So 22 of 30 did not hold, and we use search by meaning only, with Replace)*
+  - [ ] 6d. Write the final search in `learning/search.py`, with tests
+  - [ ] 6e. Review Step 3
 
 **Done when:** there is a results table and a choice based on it.
 
@@ -117,3 +122,4 @@ Make a website people can use.
 | 2026-12-30 | In Step 4 part 3, also test how to give the right page number for lines shared from the page before | The review of Step 3 part 4 found a chunk labelled page 50 whose answer is really on page 49. 1,199 of the 3,038 chunks start with lines from the page before |
 | 2026-12-30 | In Step 3 part 5b, also test giving Gemini the name of the chosen company | Without company names we find 14 of 30 in the right report, and 19 with them. The app knows the name once the user chooses a company |
 | 2026-12-30 | Use word search again, together with search by meaning | We dropped it in part 4b. With rewritten questions and only the chosen company's report it helps: 22 of 30 instead of 17 |
+| 2026-12-30 | Do not use word search after all | On the 21 new questions the shared ranking finds 11 and search by meaning only 12, so its high score on the first 30 questions was probably partly luck |

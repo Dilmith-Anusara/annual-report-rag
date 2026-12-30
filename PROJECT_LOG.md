@@ -375,6 +375,34 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Rule:** at least 20. The shared ranking passes, fixed places do not.
 - **How sure we are:** it loses no question that search by meaning found, and with two other sets of rewritten questions (Replace) it finds 21 and 21. But we tried several ways on the same 30 questions, so we check it on the new questions in part 6.
 
+### D51. How to check the search on the 21 new questions
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested, student agreed
+- **Rules, set before seeing any score:**
+  1. The result of 22 of 30 holds if the new score is 12 or more of 21.
+  2. Keep the shared ranking, unless search by meaning alone finds more of the new questions.
+  3. For Replace or Add, take the higher total over all 51 questions. If equal, take Replace.
+  4. No changes to the search after this check.
+
+### D52. Use search by meaning only, with Replace
+- **Date:** 2026-12-30
+- **Decided by:** the rules in D51
+- **Replaces:** D50 (shared ranking with word search)
+- **Reason:** right page in the best 5:
+
+| Search | Old questions (30) | New questions (21) | Total (51) |
+|---|---|---|---|
+| Meaning only, Replace | 17 | 12 | 29 |
+| Meaning only, Add | 16 | 13 | 29 |
+| Shared ranking, Replace | 22 | 11 | 33 |
+| Shared ranking, Add | 20 | 11 | 31 |
+
+- **Rule 1:** the shared ranking finds 11, below 12, so the result of 22 of 30 does not hold.
+- **Rule 2:** search by meaning alone finds 12 and 13, more than 11 and 11.
+- **Rule 3:** 29 and 29, so Replace.
+- **How sure we are:** the differences on the new questions are 1 or 2 questions, which can be luck. Over all 51 questions the shared ranking still finds more (33), but it was chosen because of its score on the first 30, so that total is not a fair comparison.
+- **What stays:** Qwen, the chosen company, the company name for Gemini, rewriting, and one chunk per page.
+
 ---
 
 # Part 2: Work log
@@ -756,3 +784,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Check of this result with other questions, shared ranking against meaning only: name typed in the question 21 against 19 (Replace) and 19 against 19 (Add), no company name at all 21 against 14 and 20 against 11, questions that are not rewritten 12 against 15. So word search helps only together with rewriting.
 - With the shared ranking and Replace, 8 questions are still missed: 1, 10, 12, 17, 19, 21, 26 and 27.
 - Committed and pushed notebook 13, the plan and this log at the student's request, then started the review of part 5.
+- Review of Step 3 part 5 on real results (company chosen, name given to Gemini, Replace, shared ranking: 22 of 30). Claude looked at the 8 missed questions:
+  - 1 did find the answer on a page that FinanceBench does not list: PepsiCo restructuring costs (pages 64 and 79).
+  - 7 are real misses: questions 1, 10, 12, 17, 19, 21 and 26. Their right pages are at places 60, 42, 24, 16, 19, 23 and 100.
+- 4 of the 30 questions have signature or certification pages in the best 5 (7 of the 150 results). Leaving these pages out keeps the score at 22, so we do not add code for it.
+- The best 10 also find 22, and the best 20 find 25. So with this search, sending Gemini 10 pages instead of 5 would not add a right page on these questions.
+- The student agreed that Step 3 part 5 is done. Claude showed the plan for part 6.
+- Part 6a: Claude created `14_new_questions.ipynb`, downloaded the 7 new reports from the FinanceBench GitHub page into `data/new_pdfs` and read 1,215 pages (3 blank). For every piece of evidence, at least 96% of its words are on the page we expect, so the page numbers match.
+- Part 6b: Gemini rewrote the 21 questions, all with the right company name. Problem: making the embeddings was very slow and stopped after about 15 minutes with a graphics card error (CUDA unknown error), and nothing was saved. Likely cause, not proven: the battery was almost empty (6%, charging, when checked). With the charger in, all 4,090 chunks took under 6 minutes. The notebook now saves after each report.
+- Part 6c: the same code first gave the known scores on the old questions (17 and 22, 16 and 20). On the new questions it finds 12 and 13 by meaning only, and 11 and 11 with the shared ranking. See D52.
+- The student agreed with D52. Committed and pushed notebook 14, the plan and this log at the student's request, then started part 6d.
