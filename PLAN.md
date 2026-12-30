@@ -68,9 +68,11 @@ Get a correct answer with a page number.
 - [x] 4c. Check that the page it names is one of the pages we sent, and that the numbers in the answer are on it
 - [x] 4d. Experiment: can Gemini read the pie chart on American Express page 6 correctly? *(yes, all 4 numbers in 3 of 3 rounds. We add them in 4e)*
 - [ ] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`. Add the chart numbers to page 6 of American Express
-  - [ ] `learning/gemini.py`: connect to Gemini, and try again when it is busy. Use it in `rewrite.py` too
-  - [ ] `learning/answer.py`: join the pages (with the chart numbers), ask, read the reply and check the page
-  - [ ] Tests for both, with a fake Gemini
+  - [x] `learning/gemini.py`: connect to Gemini, and try again when it is busy. Use it in `rewrite.py` too
+  - [ ] `learning/report_pages.py`: load the pages, add the chart numbers, and join the pages we found into one text
+  - [ ] `learning/check_reply.py`: take the answer and the page number out of Gemini's reply, and check them
+  - [ ] `learning/answer.py`: write the prompt, ask Gemini, and give back the answer, its page and our check
+  - [ ] Tests for each file before starting the next one
 - [ ] 4f. Review Step 4 on real answers
 
 **Done when:** you choose a company, type a question, and get an answer with its page, or "not found".
@@ -130,3 +132,4 @@ Make a website people can use.
 | 2026-12-30 | In Step 4 part 1, test giving Gemini 5, 10 and 20 pages | The right page is in the best 5 for 29 of all 51 questions, and in the best 20 for 44. Gemini can read 20 pages, but we do not know if more pages give better answers |
 | 2026-12-30 | In Step 4, send whole pages to Gemini. Move the test of 5, 10 and 20 pages to Step 5 | Whole pages always have the right page number. And we can only compare answers after we decide how to mark them |
 | 2026-12-30 | In Step 4, add the chart numbers in part 4e instead of 4d | Gemini reads them correctly, but changing the page text would also change some chunks, so their saved embeddings would no longer match. The numbers can be added when we send the page to Gemini |
+| 2026-12-31 | In Step 4 part 4e, write three small files instead of one `answer.py` | One file would have four jobs. Small files are easier to read and test one by one |

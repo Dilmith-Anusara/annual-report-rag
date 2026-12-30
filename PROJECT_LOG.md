@@ -449,6 +449,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** the saved embeddings keep matching their chunks, and the code for trying again is written only once.
 - **Also considered:** adding the chart numbers to the page text in `data/pages.json`. Then the embeddings of 4 chunks would have to be made again.
 
+### D59. Split the answer code into three small files
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** `report_pages.py` (load and join the pages), `check_reply.py` (read and check Gemini's reply) and `answer.py` (write the prompt and ask). Each file gets its tests before the next one is started.
+- **Reason:** one file would have four jobs. Small files are easier to read and test.
+- **Also considered:** one `answer.py`, as in the plan before.
+
 ---
 
 # Part 2: Work log
@@ -886,3 +893,15 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - First look at a harder page, asked once: AES page 13 has 6 charts with 19 numbers. Gemini read all 19 right, compared with what Claude reads in the picture. But it left out the titles of the charts, so "2022: $5,013" does not say that it is revenue. For pages with more than one chart the prompt must also ask for the titles.
 - 21 of the 257 pages of the AES report have a picture that covers at least 10% of the page. Some are maps, and many are charts. Some of their numbers are also in tables on other pages. Of our 5 first reports, only American Express page 6 needs this.
 - The student agreed with the plan for part 4e and with D58.
+- Committed and pushed notebook 19, the plan and this log at the student's request, then started `learning/gemini.py`.
+- Change from the notebooks: when Gemini is still busy after 6 tries, the code now stops with an error instead of returning the text "Gemini was too busy to answer." With the text, `rewrite.py` would pass that sentence on as the search text. Claude tried the new code in a private copy with a fake Gemini: 0, 2 and 5 failures give the answer, and 6 failures give the error. One real request also worked. The student types the file.
+- The student typed `learning/gemini.py`. Claude checked it: no mistakes, it behaves the same as the tested copy (0, 2, 5 and 6 failures), and one real request worked.
+- Claude wrote two small tests for it with a fake Gemini, and tried them privately on the student's file (both pass) and on five broken copies (at least one test fails on each). The student types them into `tests/test_gemini.py`.
+
+### 2026-12-31
+
+- The student typed `tests/test_gemini.py`. One line was missing (`return FakeReply()`), so the fake Gemini gave back nothing and one of the two tests failed. Claude added the line at the student's request. All 26 tests of the project pass.
+- Claude tried the next change privately: `rewrite.py` uses `ask_gemini` from `gemini.py`, so it also tries again when Gemini is busy. One real request gave a good search text. The student types the change.
+- At the student's request, Claude made the change in `rewrite.py` itself instead of the student typing it. It now uses `ask_gemini`, and the code that connects to Gemini is only in `gemini.py`.
+- Notebooks 15 to 19 imported `load_gemini` and `model_name` from `rewrite.py`, so they would have stopped with an error. Claude changed that import line in each. Their saved results did not change. The import lines work, but the notebooks were not run again in full.
+- All 26 tests pass, and one real question about Boeing's customers was rewritten correctly. `gemini.py` is finished.
