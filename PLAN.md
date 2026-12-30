@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 4, part 4b
+**We are here:** Step 4, part 4d
 
 ---
 
@@ -64,8 +64,8 @@ Find the right page for a question.
 Get a correct answer with a page number.
 
 - [x] 4a. Get the first answer: send one question and the 10 whole pages found to Gemini
-- [ ] 4b. Tell it to use only those pages, and to say "not found" if the answer is not there. Test this with questions that have no answer in the report
-- [ ] 4c. Check that the page it names is one of the pages we sent, and that the numbers in the answer are on it
+- [x] 4b. Tell it to use only those pages, and to say "not found" if the answer is not there. Test this with questions that have no answer in the report
+- [x] 4c. Check that the page it names is one of the pages we sent, and that the numbers in the answer are on it
 - [ ] 4d. Experiment: can Gemini read the pie chart on American Express page 6 correctly? If yes, add what it reads to that page's text
 - [ ] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`
 - [ ] 4f. Review Step 4 on real answers
@@ -78,7 +78,7 @@ Find out how good it is, and make it better.
 - [ ] 1. Decide how to mark an answer right or wrong
 - [ ] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
 - [ ] 3. For each wrong answer, find out whether the search or the AI failed
-- [ ] 4. Change one thing at a time and measure again
+- [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, and also send the last lines of the page before
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 

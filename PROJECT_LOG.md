@@ -416,6 +416,23 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** to compare answers fairly, we first need rules for marking an answer right or wrong, and those are made in Step 5. 10 is in the middle: the right page is in the best 10 for 34 of the 51 questions.
 - **Also considered:** testing it in Step 4, which was the plan before.
 
+### D55. Use the strict prompt
+- **Date:** 2026-12-30
+- **Decided by:** a rule that Claude set before seeing any answer
+- **What:** the prompt now says to use only the pages, not to use other knowledge, and to write "not found" if the answer is not there.
+- **Rule:** in the tests without the answer it never answers from memory, and with the right pages it answers at least as many questions as the old prompt.
+- **Result:** with the right pages 6 of 6 (old prompt also 6 of 6). Without them "not found" 6 of 6. Questions with no answer in the report: "not found" 4 of 4.
+- **What this does not show:** the old prompt did not answer from memory in this run either, so we have no proof that the strict rules are what stops it. Their clear gain is the fixed words "not found", which our code can recognise.
+- **Not tested yet:** if the rules are too strict for harder questions that need a calculation. Step 5 measures this.
+
+### D56. Ask for one page, and check it with our own code
+- **Date:** 2026-12-30
+- **Decided by:** a rule that Claude set before seeing any answer, shown to the student
+- **What:** Gemini writes its reply on two lines (`Answer:` and `Page:`). Our code checks that we sent this page, and that every number of the answer is on it.
+- **Rule:** all 6 answers are right, and all 6 pages have the number.
+- **Result:** asked three times each, 18 of 18 answers are right and 18 of 18 pages have the number. In 4b, 7 of the 23 pages it named did not.
+- **The check is a warning, not proof of a mistake:** numbers that are rounded or calculated are not on the page either.
+
 ---
 
 # Part 2: Work log
@@ -835,3 +852,11 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Also seen: Gemini names pages that do not have the number (American Express pages 99 and 170, Boeing page 22). Part 4c checks this.
 - Problem: Gemini's servers were too busy a few times (error 503) and the notebook stopped. The notebook now waits and tries again, up to 6 times. `rewrite.py` can have the same problem, so this is added to part 4e.
 - Committed and pushed notebooks 15 and 16, the change in `search.py`, the plan and this log at the student's request, then started part 4b.
+- Part 4b: Claude created and ran `17_only_our_pages.ipynb` at the student's request, with 6 questions with and without the right pages and 4 questions with no answer in the report. See D55. In 3 of the 10 "not found" cases Gemini wrote a longer text that contains "not found", so the code must look for these words inside the answer.
+- Also seen: with the strict prompt Gemini named 23 pages for 6 answers, and 7 of them do not have the number (American Express 41, Boeing 22, 25, 31 and 58, AMD 45 and 46). Part 4c works on this.
+- Part 4c: Claude created and ran `18_check_page_numbers.ipynb` at the student's request. In the first run the code read page 0 for every answer, because Gemini writes `Page: [page 98]` and the code only accepted `Page: 98`. Fixed, and run again. See D56.
+- The check notices a wrong number, a page we did not send, and all 42 pages we sent that do not have the number. It gives a false warning for AMD each time: Gemini adds "$23.6 billion", which is right but rounded and not on page 54.
+- First look at three harder questions, asked once:
+  - Amcor quick ratio: Gemini says it improved, which is right, but calculates 0.61 and 0.65 instead of FinanceBench's 0.67 and 0.69. It mixed up the numbers of the two years. The check warns about these numbers.
+  - American Express tax rate: "not found". That is true for the pages we sent. The answer is on pages 44, 49, 65 and 146, and we sent page 50 but not page 49. This is the known weak point of D53.
+  - Boeing customers: the answer has "40%", which is not on the page it named (3) but on page 114, which we also sent. The check found this mistake.
