@@ -274,6 +274,56 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **What we do not know:** this can still be partly luck. We have tried many methods on the same 30 questions, and Gemini may write other words next time.
 - **Cost:** every question needs one extra request to Gemini, about 2 seconds, and counts towards the free daily limit.
 
+### D40. Test one reranker, gte-reranker-modernbert-base
+- **Date:** 2026-12-30
+- **Decided by:** Claude chose the model, student agreed to test one stronger reranker
+- **Reason:** In a comparison of six rerankers on FinanceBench by a project on GitHub, it was the best at finding the evidence in the top 5 (0.38, against 0.36 for `bge-reranker-v2-m3` and 0.23 for `bge-reranker-base`). It is 598 MB, has an Apache 2.0 licence and needs no account.
+- **Rule, set before seeing any score:** use the reranker only if it finds 20 or more of 30 in the best 5. Without it we find 17. The most it can reach is 24 (Replace) or 23 (Add), because it only sees the best 20 chunks.
+- **Warning from the same comparison:** when the AI model gets a lot of text (8,000 tokens), the better reranker hardly changes how many answers are correct. So giving Gemini more chunks may work as well. We test that in Step 4.
+
+### D41. Do not use the reranker
+- **Date:** 2026-12-30
+- **Decided by:** the rule in D40 (20 or more of 30)
+- **Results:** right page in the best 5, with Qwen and rewritten questions:
+
+| | Without reranker | With reranker |
+|---|---|---|
+| Replace | 17 | 19 |
+| Add | 17 | 18 |
+
+- **Reason:** Both scores are below 20. Replace gains 5 questions and loses 3, Add gains 4 and loses 3, which can easily be luck. The reranker also takes about 1 second for each question and needs a 598 MB model.
+- **Simpler idea to test in Step 4:** without a reranker, the best 10 chunks already hold the right page for 21 questions. Gemini could read 10 chunks instead of 5.
+- **Also considered:** trying more rerankers. Each extra model gives luck another chance.
+
+### D42. Which ways of splitting to test
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested, student agreed
+- **To test:** one chunk per page in the results, whole pages, and chunks of 800 tokens. All with Qwen and rewritten questions.
+- **Rule, set before seeing any score:** change the way we split only if a test finds 20 or more of 30.
+- **Not tested any more:** adding the company and year to each chunk, because only 3 (Replace) and 7 (Add) of the 150 best results come from the wrong company. Other numbers of shared lines are also left out, to keep the number of tests small.
+
+### D43. Keep chunks of 400 tokens
+- **Date:** 2026-12-30
+- **Decided by:** the rule in D42 (20 or more of 30)
+- **Results:** right page in the best 5, with Qwen and rewritten questions:
+
+| Way | Replace | Add | Tokens in the best 5 |
+|---|---|---|---|
+| Now (400 tokens) | 17 | 17 | about 1,750 |
+| One chunk per page | 19 | 19 | about 1,760 |
+| Whole pages | 19 | 19 | about 2,900 |
+| 800 tokens | 19 | 18 | about 3,050 |
+
+- **Reason:** no test reaches 20. Whole pages and bigger chunks also give Gemini about 70% more text to read.
+- **Not decided yet:** one chunk per page. See the work log of 2026-12-30.
+
+### D44. Show only one chunk per page
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested it, student agreed
+- **Reason:** It can never lose a right page, because it only removes repeats of the same page. It finds 19 of 30 instead of 17 with the same amount of text, and needs no extra model.
+- **An exception to the rule in D42:** 19 is below 20. The rule protects against luck, and here the gain does not depend on luck.
+- **Known weak point:** only one piece of each page is kept. In Step 4 we test giving Gemini the whole page.
+
 ---
 
 # Part 2: Work log
@@ -621,3 +671,14 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - With Qwen, rewriting finds 6 (Replace) and 4 (Add) of the 14 questions that all four models missed before. The student's worry was right: "What drove operating margin change" is lost with Replace and kept with Add.
 - Claude checked how far down the list the right page is, with Qwen. In the best 5, 10 and 20 results: old question 13, 17, 18; Replace 17, 21, 24; Add 17, 21, 23. So a reranker that looks at the best 20 can find at most 24 or 23. A simpler idea for Step 4 is to give Gemini the best 10 or 20 chunks instead of 5. Not tested yet.
 - Committed and pushed `measure.py`, its tests, notebook 10, the plan and this log at the student's request, then started part 4c (reranker).
+- Claude created `11_reranker.ipynb` with the known code filled in, and tested the first step outside the project. It finds 17 with Replace and 17 with Add, the same as in notebook 10.
+- The student ran step 1 of `11_reranker.ipynb` (20, 17, 17) and explained why 20 results still give 17: `count_found` only looks at the best 5.
+- The download of the reranker is slow. Meanwhile Claude tested the code with the small reranker we already have (`ms-marco-MiniLM-L6-v2`). With the old question it lowers the score from 17 to 10 (Replace) and 11 (Add), and it loses most questions that rewriting had won. So in the notebook the reranker gets the same text as the search, not only the old question. This was decided before testing the stronger reranker.
+- With the same text as the search, the small reranker finds 17 (Replace) and 10 (Add) of 30, so it does not help. The stronger reranker is not tested yet.
+- The stronger reranker is downloaded, and the file is complete. Claude tested the code of steps 2 and 3 with it: scoring 1,200 pairs takes about 1 minute and 0.7 GB of GPU memory. The student runs it for the scores.
+- The student ran the stronger reranker: 19 (Replace) and 18 (Add) of 30, against 17 without it. We do not use it (see D41). Part 4c is done.
+- At the student's request, Claude created the whole notebook `12_ways_of_splitting.ipynb` and tested it on part of the pages, including the longest ones. It uses about 1.3 GB of GPU memory. The student runs it for the scores.
+- The student ran `12_ways_of_splitting.ipynb`. One chunk per page finds 19 and 19, whole pages 19 and 19, 800 tokens 19 and 18, against 17 and 17 now. We keep chunks of 400 tokens (see D43). Part 4d is done.
+- One chunk per page is a special case: it can never lose a right page. Every page in the old best 5 is also in the new best 5, and the free places go to new pages. In our test it gains 2 questions and loses 0, with the same amount of text. Claude should have seen this before setting the rule. Claude suggested using it anyway and is waiting for the student's decision.
+- Its weak point: only one piece of the page is kept. In the questions it finds, that piece holds on average 82% (Replace) and 77% (Add) of the words of the evidence, and the whole page holds all of them. So in Step 4 Gemini could get the whole page of each result.
+- Committed and pushed notebooks 11 and 12, the plan and this log at the student's request, then started the review of part 4.

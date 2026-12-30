@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, part 4c
+**We are here:** Step 3, review of part 4
 
 ---
 
@@ -43,8 +43,8 @@ Find the right page for a question.
 - [ ] 4. Try to improve the search
   - [x] 4a. Try different embedding models *(kept `bge-small` with 10 of 30. Granite found 12 and Qwen 13, and our rule asked for 15. Both can be tested again in part 6)*
   - [x] 4b. Combine word search and search by meaning *(tested two ways, and both made the score worse, so we do not combine them)*
-  - [ ] 4c. Try a second model that reads the question and a chunk together (a reranker)
-  - [ ] 4d. Compare the ways of splitting: different chunk sizes, numbers of shared lines, whole pages, and adding the company and year to the text of each chunk
+  - [x] 4c. Try a second model that reads the question and a chunk together (a reranker) *(found 19 and 18 of 30 instead of 17, and our rule asked for 20, so we do not use it)*
+  - [x] 4d. Compare the ways of splitting: one chunk per page in the results, whole pages, and bigger chunks (800 tokens) *(all found 18 or 19 of 30 instead of 17, and our rule asked for 20, so we keep chunks of 400 tokens)*
   - [x] 4e. Rewrite the question with an AI model before searching, so that it uses words that are on the page *(best so far: Qwen with rewriting finds 17 of 30)*
 - [ ] 5. Test whether the user needs to choose a company
 - [ ] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
@@ -109,3 +109,4 @@ Make a website people can use.
 | 2026-12-29 | In Step 3 part 4, also test rewriting the question | Some right pages do not contain the question's key words, such as "quick ratio". In a small project on GitHub this helped the most |
 | 2026-12-29 | In Step 3 part 6, check the best methods on 21 new questions | We choose methods by their score on the same 30 questions, so the winner may only be lucky. New questions give a fairer check |
 | 2026-12-29 | In Step 3 part 4, do 4e (rewrite the question) before 4c and 4d | All four embedding models miss the same 14 questions, and some of the right pages do not contain the question's words. A small reranker did not help in a rough test |
+| 2026-12-30 | In Step 3 part 4d, test one chunk per page, and do not test adding the company and year or other numbers of shared lines | For 12 to 15 of the 30 questions the best 5 hold the same page more than once. Only 3 to 7 of the 150 best results come from the wrong company, so adding the company cannot help much. Fewer tests leave less room for luck |
