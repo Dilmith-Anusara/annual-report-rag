@@ -43,7 +43,7 @@ def keep_one_per_page(results):
 
   return kept
 
-def search(search_text, report, chunks, chunk_embeddings, model):
+def search(search_text, report, chunks, chunk_embeddings, model, how_many=5):
   text_embedding = model.encode(instruction + search_text)
   similarities = model.similarity(text_embedding, chunk_embeddings)[0]
   results = []
@@ -54,4 +54,4 @@ def search(search_text, report, chunks, chunk_embeddings, model):
   results = keep_one_report(results, report)
   results = keep_one_per_page(results)
 
-  return results[:5]
+  return results[:how_many]

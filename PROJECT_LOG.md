@@ -403,6 +403,19 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **How sure we are:** the differences on the new questions are 1 or 2 questions, which can be luck. Over all 51 questions the shared ranking still finds more (33), but it was chosen because of its score on the first 30, so that total is not a fair comparison.
 - **What stays:** Qwen, the chosen company, the company name for Gemini, rewriting, and one chunk per page.
 
+### D53. Send whole pages to Gemini, not chunks
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested, student agreed
+- **Replaces:** D45 (mark which page each part of a chunk came from)
+- **Reason:** each page has only its own text, so its page number is always right. And Gemini sees the whole page: the chunk we find holds on average only 77% to 82% of the words of the evidence.
+- **Known weak point:** a chunk can be found because of a sentence from the page before. That page is then not sent, unless it is found too.
+
+### D54. Start with 10 pages, and test 5, 10 and 20 pages in Step 5
+- **Date:** 2026-12-30
+- **Decided by:** Claude suggested, student agreed
+- **Reason:** to compare answers fairly, we first need rules for marking an answer right or wrong, and those are made in Step 5. 10 is in the middle: the right page is in the best 10 for 34 of the 51 questions.
+- **Also considered:** testing it in Step 4, which was the plan before.
+
 ---
 
 # Part 2: Work log
@@ -801,3 +814,24 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The student typed `learning/rewrite.py` and `tests/test_rewrite.py`. The new test found a small typing mistake in the prompt (`company:` instead of `Company:`), and Claude corrected it at the student's request. All 24 tests pass.
 - Tried both files together on one real question (Boeing's tax rate, typed without the company name). The right page, 55, is at place 4 of the 5 pages found. Part 6d is done.
 - Committed and pushed `search.py`, `rewrite.py`, their tests, the plan and this log at the student's request, then started the review of Step 3.
+- Review of Step 3 with the final files. `search.py` finds 17 of the 30 old and 12 of the 21 new questions, 29 of 51 together (57%).
+- Claude looked at the 9 missed new questions:
+  - 4 found the answer on a page that FinanceBench does not list: Best Buy gross margin (page 25), Johnson & Johnson sales growth (page 47), Pfizer's gain in 2019 (pages 50 and 64) and Verizon's debt (page 56: 150,868 to 150,639, which is 229 less).
+  - 1 is partly found: 3M page 33 has the -0.9% of the consumer segment, but not the other segments to compare with.
+  - 4 are real misses: Best Buy cash flow, CVS Health legal battles, what drove the Johnson & Johnson gross margin, and the companies Pfizer bought.
+  - This was only checked for whole pages of these 9 questions, so the score stays 29 of 51.
+- Right page by number of pages, all 51 questions: best 5 finds 29 (57%), best 10 finds 34 (67%), best 15 finds 40 (78%), best 20 finds 44 (86%). This is different from the shared ranking in the review of part 5, where the best 10 found no more than the best 5.
+- 5 whole pages are about 3,450 tokens on average, and 10 about 6,900. This fits in Gemini's free limit of 250,000 tokens a minute. We do not know yet if more pages give better answers.
+- The student agreed that Step 3 is done. Claude showed the plan for Step 4.
+- The student agreed with the plan for Step 4 and with D53 and D54. Started part 4a.
+- Claude created `15_first_answers.ipynb` with the known code and tested the new code on one question (the largest liability of American Express in 2022). Gemini answered "Customer deposits, $110,239 million, page 98", the same as FinanceBench. The student types the new code.
+- Correction: Gemini counts about 11,700 tokens for these 10 whole pages, not about 6,900. The earlier numbers came from our own token counter, which counts differently from Gemini and leaves out the many spaces in tables. It still fits in the free limit of 250,000 tokens a minute.
+- At the student's request, Claude finished notebook 15 and ran it. `search` can now return more than 5 pages (`how_many`). Gemini's answer to the first question matches FinanceBench: customer deposits, $110,239 million, page 98. Part 4a is done.
+- The student suggested a new notebook to test whether Gemini uses our pages or its memory. Claude created and ran `16_pages_or_memory.ipynb` with three questions, asked once each in four ways:
+  - No pages: Gemini gave the exact number for PepsiCo and Boeing, and a wrong number for American Express ($114,357 million instead of $110,239 million).
+  - Our real pages: 3 of 3 correct.
+  - Our pages with a changed number: 3 of 3 answers use the changed number, so Gemini reads our pages.
+  - Our pages without the ones that have the number: for American Express and PepsiCo it says that the number is not there. For Boeing it still answers $66,608 million and says it worked it out from percentages on pages 31 and 40. Those percentages give about $66,326 and $67,735 million, so the number most likely comes from its memory.
+- Also seen: Gemini names pages that do not have the number (American Express pages 99 and 170, Boeing page 22). Part 4c checks this.
+- Problem: Gemini's servers were too busy a few times (error 503) and the notebook stopped. The notebook now waits and tries again, up to 6 times. `rewrite.py` can have the same problem, so this is added to part 4e.
+- Committed and pushed notebooks 15 and 16, the change in `search.py`, the plan and this log at the student's request, then started part 4b.

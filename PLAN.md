@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, part 6e (review of Step 3)
+**We are here:** Step 4, part 4b
 
 ---
 
@@ -51,31 +51,32 @@ Find the right page for a question.
   - [x] 5b. Take the company name out of the questions, and search with and without the filter *(7 of 30 without the filter and 14 with it, so the app asks the user to choose a company)*
   - [x] 5b, extra test: give Gemini the name of the chosen company when the question does not have it *(17 of 30 instead of 14, exactly what our rule asked for, so we use it and check it again in part 6)*
   - [x] 5c. Try word search again, with the filter *(together with search by meaning, in a shared ranking, it finds 22 of 30 instead of 17, and our rule asked for 20, so we use it)*
-- [ ] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
+- [x] 6. Check the best methods on 21 new questions from 7 reports we have not used, then pick the best one and write tests
   - [x] 6a. Get the 7 new reports and check that the page numbers match
   - [x] 6b. Make the embeddings and rewrite the 21 questions
   - [x] 6c. Run the check once *(search by meaning only finds 12 of 21, the shared ranking 11. So 22 of 30 did not hold, and we use search by meaning only, with Replace)*
   - [x] 6d. Write the final search in `learning/search.py` and `learning/rewrite.py`, with tests
-  - [ ] 6e. Review Step 3
+  - [x] 6e. Review Step 3
 
 **Done when:** there is a results table and a choice based on it.
 
 ## Step 4: Answer
 Get a correct answer with a page number.
 
-- [ ] 1. Send a question and the pages found to Gemini
-- [ ] 2. Tell it to use only those pages, and to say "not found" if the answer is not there
-- [ ] 3. Check that the page numbers it gives are right. Many chunks start with the last lines of the page before, but only carry the number of their own page, so mark which page each part came from, and test if Gemini then gives the right page
-- [ ] 4. Experiment: can Gemini read the pie chart on American Express page 6 correctly? If yes, add what it reads to that page's text
-- [ ] 5. Write tests
+- [x] 4a. Get the first answer: send one question and the 10 whole pages found to Gemini
+- [ ] 4b. Tell it to use only those pages, and to say "not found" if the answer is not there. Test this with questions that have no answer in the report
+- [ ] 4c. Check that the page it names is one of the pages we sent, and that the numbers in the answer are on it
+- [ ] 4d. Experiment: can Gemini read the pie chart on American Express page 6 correctly? If yes, add what it reads to that page's text
+- [ ] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`
+- [ ] 4f. Review Step 4 on real answers
 
-**Done when:** you can type a question and get an answer with its page.
+**Done when:** you choose a company, type a question, and get an answer with its page, or "not found".
 
 ## Step 5: Measure and improve
 Find out how good it is, and make it better.
 
 - [ ] 1. Decide how to mark an answer right or wrong
-- [ ] 2. Run the 30 questions to get the first score
+- [ ] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
 - [ ] 3. For each wrong answer, find out whether the search or the AI failed
 - [ ] 4. Change one thing at a time and measure again
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
@@ -123,3 +124,5 @@ Make a website people can use.
 | 2026-12-30 | In Step 3 part 5b, also test giving Gemini the name of the chosen company | Without company names we find 14 of 30 in the right report, and 19 with them. The app knows the name once the user chooses a company |
 | 2026-12-30 | Use word search again, together with search by meaning | We dropped it in part 4b. With rewritten questions and only the chosen company's report it helps: 22 of 30 instead of 17 |
 | 2026-12-30 | Do not use word search after all | On the 21 new questions the shared ranking finds 11 and search by meaning only 12, so its high score on the first 30 questions was probably partly luck |
+| 2026-12-30 | In Step 4 part 1, test giving Gemini 5, 10 and 20 pages | The right page is in the best 5 for 29 of all 51 questions, and in the best 20 for 44. Gemini can read 20 pages, but we do not know if more pages give better answers |
+| 2026-12-30 | In Step 4, send whole pages to Gemini. Move the test of 5, 10 and 20 pages to Step 5 | Whole pages always have the right page number. And we can only compare answers after we decide how to mark them |
