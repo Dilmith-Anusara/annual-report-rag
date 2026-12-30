@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 3, part 6d
+**We are here:** Step 3, part 6e (review of Step 3)
 
 ---
 
@@ -55,7 +55,7 @@ Find the right page for a question.
   - [x] 6a. Get the 7 new reports and check that the page numbers match
   - [x] 6b. Make the embeddings and rewrite the 21 questions
   - [x] 6c. Run the check once *(search by meaning only finds 12 of 21, the shared ranking 11. So 22 of 30 did not hold, and we use search by meaning only, with Replace)*
-  - [ ] 6d. Write the final search in `learning/search.py`, with tests
+  - [x] 6d. Write the final search in `learning/search.py` and `learning/rewrite.py`, with tests
   - [ ] 6e. Review Step 3
 
 **Done when:** there is a results table and a choice based on it.
