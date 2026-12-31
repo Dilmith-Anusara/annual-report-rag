@@ -463,6 +463,26 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** in notebook 20 it said "OK" for two wrong answers that have no numbers, so nothing was checked.
 - **What this does not solve:** the check still cannot tell if an answer in words is right.
 
+### D61. Marking rules for the answers
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's first version
+- **What:** an answer is right, partly right, wrong or not found.
+  1. Mark what the question asks for. Different words and true extra details are fine.
+  2. Numbers printed in the report must be the same. Rounding is fine.
+  3. Calculated numbers may differ by one step in the last digit.
+  4. A right conclusion with wrong numbers is partly right.
+  5. "This is not a useful measure" is right only if the correct answer says so too.
+  6. "Not found" is right if the report has no answer. If it has one, "not found" is counted separately.
+  7. If FinanceBench does not match the report, the report wins, and we write down the page that proves it.
+- **Two scores:** one with the original FinanceBench answers and one with our corrections, because we mostly notice mistakes in FinanceBench when our app disagrees with it.
+
+### D62. Claude marks the answers blind, and the student checks 10
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** Claude marks with the rules of D61 and looks in the report when unsure. The answers of the different tests are mixed, and Claude does not see which is which until all are marked. The student marks 10 answers before seeing Claude's marks. If they differ a lot, we stop and fix the rules.
+- **Reason:** the Groq judge changed its marks for the same answers, so it cannot show small differences between tests. Claude is an AI model too, so a person checks some of its marks.
+- **Also considered:** letting the Groq judge mark as well and looking again where the marks differ. With 100 requests a day this takes two days.
+
 ---
 
 # Part 2: Work log
@@ -938,3 +958,14 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Problem found: our check says "OK" for questions 1 and 5, and both are wrong. The answers have no numbers, so nothing was checked. Claude suggested that the check says "NO NUMBERS: read the page yourself" in this case. In a private copy this changes only these two results, and the old tests still pass. Not decided yet.
 - Our check also warned about "20" in question 7, but that number is from the question. This is added to the ideas for Step 5.
 - At the student's request, Claude added the fix of D60 to `check_reply.py`, with a test that failed before the fix and passes now. All 39 tests pass. Committed and pushed it with notebook 20, the plan and this log.
+- The student agreed that Step 4 is done, and with the plan for Step 5 part 1: write marking rules, then test if a second AI model can mark the answers.
+- Claude read all 51 questions with their FinanceBench answers and wrote a first version of the marking rules. Shown to the student, not agreed yet.
+- While writing the rules, Claude changed its mind about question 5 of notebook 20 (American Express geographies), from wrong to partly right: the countries in our answer belong to the regions of the right answer. The table in the notebook still shows the first verdict.
+- Another FinanceBench problem: it answers the same question about restructuring costs with 0 for AES and with $411 million for PepsiCo. PepsiCo's income statement has no such line. The one of AES was not checked.
+- The student agreed with the marking rules (D61). The student marked three examples with them: two marks were the same as the rules give, and one was stricter.
+- Step 5 part 1b: Claude created and ran `21_test_the_judge.ipynb` at the student's request. The judge is `gpt-oss-120b` on Groq. The rule, set before: the same mark for at least 20 of 23 answers, and right and wrong never mixed up.
+- First round: exactly 20 of 23, and nothing mixed up, so it passed. It agreed on all 14 made-up answers, but only on 6 of the 9 real answers. One difference was a clear mistake: it read (0.6)% as plus 0.6%.
+- Claude added the rule that brackets mean minus. It worked on 3 new answers and on the Boeing tax rate. But three other marks also changed, one of them from wrong to right, and it agreed on only 5 of the 9 real answers. The cause is not known: the new rule or chance.
+- Conclusion: the judge should not mark alone. Claude suggested that Claude marks the answers without seeing which test they come from, and the student checks some of them. Not decided yet.
+- Groq's free limit is 100 requests a day for each model (checked again today), so 153 marks would need two days.
+- The student agreed with D62. Step 5 part 1 is done.

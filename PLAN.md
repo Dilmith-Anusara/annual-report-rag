@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 4, part 4f
+**We are here:** Step 5, part 2
 
 ---
 
@@ -80,7 +80,10 @@ Get a correct answer with a page number.
 ## Step 5: Measure and improve
 Find out how good it is, and make it better.
 
-- [ ] 1. Decide how to mark an answer right or wrong. Some answers are only partly right, and some FinanceBench answers do not match the report
+- [x] 1. Decide how to mark an answer right or wrong. Some answers are only partly right, and some FinanceBench answers do not match the report
+  - [x] 1a. Write the marking rules
+  - [x] 1b. Test if a second AI model (a judge) gives the same marks as we do. Use it only if it does *(it passed with exactly 20 of 23, but in a second round its marks for our real answers changed, so we should not use it alone)*
+  - [x] 1c. Decide who marks the answers *(Claude marks them without seeing which test they come from, and the student checks 10)*
 - [ ] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
 - [ ] 3. For each wrong answer, find out whether the search or the AI failed
 - [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, also send the last lines of the page before, and do not warn about numbers that are already in the question
