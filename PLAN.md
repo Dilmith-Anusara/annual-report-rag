@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 3
+**We are here:** Step 5, part 4
 
 ---
 
@@ -87,8 +87,8 @@ Find out how good it is, and make it better.
 - [x] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
   - [x] 2a. Run and mark all questions once *(right answers of 51: 27 with 5 pages, 28 with 10 and 37 with 20)*
   - [x] 2b. Choose the number of pages *(20 pages: 37 and 36 right in two runs, against 28 and 32 with 10 pages)*
-- [ ] 3. For each wrong answer, find out whether the search or the AI failed
-- [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, also send the last lines of the page before, and do not warn about numbers that are already in the question, and let our code check if the year in the question is on the pages, because Gemini mixed up 2010 and 2020
+- [x] 3. For each wrong answer, find out whether the search or the AI failed *(of 15 answers that are not right, Gemini caused 11 and the search 4)*
+- [ ] 4. Change one thing at a time and measure again. Start with questions that need a calculation: Gemini says "not useful" or calculates wrongly for 5 of 6. Other ideas so far: let our code do the calculations, also send the last lines of the page before, and do not warn about numbers that are already in the question, and let our code check if the year in the question is on the pages, because Gemini mixed up 2010 and 2020
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 
