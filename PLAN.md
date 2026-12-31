@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 4, part 4e
+**We are here:** Step 4, part 4f
 
 ---
 
@@ -67,12 +67,12 @@ Get a correct answer with a page number.
 - [x] 4b. Tell it to use only those pages, and to say "not found" if the answer is not there. Test this with questions that have no answer in the report
 - [x] 4c. Check that the page it names is one of the pages we sent, and that the numbers in the answer are on it
 - [x] 4d. Experiment: can Gemini read the pie chart on American Express page 6 correctly? *(yes, all 4 numbers in 3 of 3 rounds. We add them in 4e)*
-- [ ] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`. Add the chart numbers to page 6 of American Express
+- [x] 4e. Write `learning/answer.py`, with tests. Wait and try again when Gemini is too busy, also in `rewrite.py`. Add the chart numbers to page 6 of American Express
   - [x] `learning/gemini.py`: connect to Gemini, and try again when it is busy. Use it in `rewrite.py` too
-  - [ ] `learning/report_pages.py`: load the pages, add the chart numbers, and join the pages we found into one text
-  - [ ] `learning/check_reply.py`: take the answer and the page number out of Gemini's reply, and check them
-  - [ ] `learning/answer.py`: write the prompt, ask Gemini, and give back the answer, its page and our check
-  - [ ] Tests for each file before starting the next one
+  - [x] `learning/report_pages.py`: load the pages, add the chart numbers, and join the pages we found into one text
+  - [x] `learning/check_reply.py`: take the answer and the page number out of Gemini's reply, and check them
+  - [x] `learning/answer.py`: write the prompt, ask Gemini, and give back the answer, its page and our check
+  - [x] Tests for each file before starting the next one
 - [ ] 4f. Review Step 4 on real answers
 
 **Done when:** you choose a company, type a question, and get an answer with its page, or "not found".
