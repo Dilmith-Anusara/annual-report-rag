@@ -483,6 +483,24 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** the Groq judge changed its marks for the same answers, so it cannot show small differences between tests. Claude is an AI model too, so a person checks some of its marks.
 - **Also considered:** letting the Groq judge mark as well and looking again where the marks differ. With 100 requests a day this takes two days.
 
+### D63. Rule for choosing 5, 10 or 20 pages
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion, before any answer was seen
+- **What:** we keep 10 pages, unless 5 or 20 pages gives at least 4 more right answers out of 51, no more wrong answers than 10 pages, and "not found" for all 6 questions with no answer. If the result is close, we repeat the test.
+- **Reason:** answers change a little by chance. The number 4 is Claude's judgement, not a calculated limit.
+
+### D64. Marking rule 8: the reason in a yes/no question
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** for a yes/no question, the reason may be different from the one of FinanceBench, as long as it is true. This is added to the rules of D61.
+- **Reason:** the student and Claude marked the CVS Health answer differently, because the rules did not say what to do.
+
+### D65. Fix the prompt and repeat the test before choosing the number of pages
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** 20 pages gave the most right answers, but it did not pass the third part of D63. So we change the end of the prompt, ask 20 questions with no answer instead of 6, and repeat the 51 questions with 10 and 20 pages. The rule of D63 stays the same and is applied to the repeat. A reply that says in other words that the report does not have the answer counts as "not found".
+- **Also considered:** choosing 20 pages now. That would mean changing the rule after seeing the result.
+
 ---
 
 # Part 2: Work log
@@ -969,3 +987,18 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Conclusion: the judge should not mark alone. Claude suggested that Claude marks the answers without seeing which test they come from, and the student checks some of them. Not decided yet.
 - Groq's free limit is 100 requests a day for each model (checked again today), so 153 marks would need two days.
 - The student agreed with D62. Step 5 part 1 is done.
+- Committed and pushed notebook 21, the plan and this log at the student's request. The student agreed with the plan for Step 5 part 2 and guesses that 10 pages is a good balance.
+- Claude created `22_first_score.ipynb` and started it. It does not print the answers, so that Claude can mark them blind.
+- Steps 2a to 2c are done: 57 questions rewritten once, and 171 answers saved (5, 10 and 20 pages for each). The FinanceBench page is in the best 5 for 31, in the best 10 for 35 and in the best 20 for 45 of the 51 questions. With the search texts of the review of Step 3 it was 29, 34 and 44.
+- The answers were mixed, and 10 were picked at random for the student to mark (different questions, without "not found"). Claude saved its own marks for these 10 before the student marked them, and did not look at how many pages they come from.
+- The student marked 9 of the 10 answers and left one open (the American Express geographies). 8 of the 9 marks are the same as Claude's. The difference is CVS Health: the student says partly right, Claude says right.
+- Claude marked all 171 answers and saved the marks before looking at how many pages each answer had. For this it used one more rule: for a yes/no question the reason may be different from the one of FinanceBench, as long as it is true. The student has not agreed to this rule yet. It decided the marks of the CVS Health question, and all three CVS answers got the same mark, so it does not change the comparison there.
+- First score, right answers of 51 (partly right, wrong, not found):
+  - With our corrections: 5 pages 27 (10, 7, 7), 10 pages 28 (11, 8, 4), 20 pages 37 (6, 6, 2).
+  - With the original FinanceBench answers: 5 pages 28 (9, 7, 7), 10 pages 27 (10, 10, 4), 20 pages 35 (7, 7, 2).
+- From 10 to 20 pages, 10 questions became right and 1 stopped being right (with our corrections). By chance alone this would happen in about 1 of 100 cases. From 5 to 10 pages, 5 became right and 4 stopped being right.
+- 20 pages passes the first two parts of the rule D63, but not the third. For "How much does one can of Pepsi cost in a shop?" Gemini copied a line of our prompt instead of writing "not found". Not decided yet: Claude suggested fixing the prompt and repeating this part before choosing.
+- The student's guess was 10 pages.
+- Questions wrong with 5, 10 and 20 pages: Amcor quick ratio, Boeing gross margin and AES inventory (Gemini says the measure is not useful or calculates wrongly), and 3M (capital-intensive).
+- Our own check is not a good sign of a right answer: of the 43 answers with a "CHECK" warning, 30 are right, and of the 65 answers with numbers and "OK", 7 are wrong. Many of the warnings come from calculated numbers.
+- The student agreed with D64 and D65. Committed and pushed notebook 22, the plan and this log at the student's request.

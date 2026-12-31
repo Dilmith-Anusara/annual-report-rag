@@ -85,6 +85,8 @@ Find out how good it is, and make it better.
   - [x] 1b. Test if a second AI model (a judge) gives the same marks as we do. Use it only if it does *(it passed with exactly 20 of 23, but in a second round its marks for our real answers changed, so we should not use it alone)*
   - [x] 1c. Decide who marks the answers *(Claude marks them without seeing which test they come from, and the student checks 10)*
 - [ ] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
+  - [x] 2a. Run and mark all questions once *(right answers of 51: 27 with 5 pages, 28 with 10 and 37 with 20)*
+  - [ ] 2b. Choose the number of pages. 20 is the best, but one reply to a question with no answer copied a line of our prompt. So we fix the prompt and repeat the test with 10 and 20 pages and 20 questions with no answer
 - [ ] 3. For each wrong answer, find out whether the search or the AI failed
 - [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, also send the last lines of the page before, and do not warn about numbers that are already in the question
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
