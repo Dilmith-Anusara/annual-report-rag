@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 2
+**We are here:** Step 5, part 3
 
 ---
 
@@ -84,11 +84,11 @@ Find out how good it is, and make it better.
   - [x] 1a. Write the marking rules
   - [x] 1b. Test if a second AI model (a judge) gives the same marks as we do. Use it only if it does *(it passed with exactly 20 of 23, but in a second round its marks for our real answers changed, so we should not use it alone)*
   - [x] 1c. Decide who marks the answers *(Claude marks them without seeing which test they come from, and the student checks 10)*
-- [ ] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
+- [x] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
   - [x] 2a. Run and mark all questions once *(right answers of 51: 27 with 5 pages, 28 with 10 and 37 with 20)*
-  - [ ] 2b. Choose the number of pages. 20 is the best, but one reply to a question with no answer copied a line of our prompt. So we fix the prompt and repeat the test with 10 and 20 pages and 20 questions with no answer
+  - [x] 2b. Choose the number of pages *(20 pages: 37 and 36 right in two runs, against 28 and 32 with 10 pages)*
 - [ ] 3. For each wrong answer, find out whether the search or the AI failed
-- [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, also send the last lines of the page before, and do not warn about numbers that are already in the question
+- [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, also send the last lines of the page before, and do not warn about numbers that are already in the question, and let our code check if the year in the question is on the pages, because Gemini mixed up 2010 and 2020
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 
@@ -138,3 +138,4 @@ Make a website people can use.
 | 2026-12-30 | In Step 4, send whole pages to Gemini. Move the test of 5, 10 and 20 pages to Step 5 | Whole pages always have the right page number. And we can only compare answers after we decide how to mark them |
 | 2026-12-30 | In Step 4, add the chart numbers in part 4e instead of 4d | Gemini reads them correctly, but changing the page text would also change some chunks, so their saved embeddings would no longer match. The numbers can be added when we send the page to Gemini |
 | 2026-12-31 | In Step 4 part 4e, write three small files instead of one `answer.py` | One file would have four jobs. Small files are easier to read and test one by one |
+| 2026-12-31 | Send Gemini 20 pages instead of 10 | In two runs it gave at least 4 more right answers of 51 and not more wrong ones |

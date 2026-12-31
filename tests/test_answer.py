@@ -50,3 +50,12 @@ def test_answer_question_finds_not_found_inside_a_longer_reply():
   result = answer_question(question, "Boeing", results, pages, client)
 
   assert result == {"answer": "not found", "page": 0, "check": "nothing to check"}
+
+
+def test_prompt_has_no_example_line_to_copy():
+  client = FakeClient("not found")
+
+  answer_question(question, "Boeing", results, pages, client)
+
+  for line in client.models.prompt.splitlines():
+    assert not line.startswith("Answer:")

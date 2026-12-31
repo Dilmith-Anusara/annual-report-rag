@@ -4,9 +4,9 @@ from report_pages import join_pages
 
 instructions = """Use only the pages above. Do not use anything you know from somewhere else.
 If the answer is not on these pages, write only: not found
-If it is, write your reply on two lines:
-Answer: one or two sentences, with the numbers written exactly as on the page
-Page: the one page that shows the answer best, using the page number in square brackets"""
+If it is, answer in one or two sentences, with the numbers written exactly as on the page.
+Then name the one page that shows the answer best, using the page number in square brackets.
+Write your reply on two lines. The first line starts with "Answer:" and the second line starts with "Page:"."""
 
 
 def make_answer_prompt(question, company, pages_text):

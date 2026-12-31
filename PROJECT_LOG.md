@@ -501,6 +501,21 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **What:** 20 pages gave the most right answers, but it did not pass the third part of D63. So we change the end of the prompt, ask 20 questions with no answer instead of 6, and repeat the 51 questions with 10 and 20 pages. The rule of D63 stays the same and is applied to the repeat. A reply that says in other words that the report does not have the answer counts as "not found".
 - **Also considered:** choosing 20 pages now. That would mean changing the rule after seeing the result.
 
+### D66. Send Gemini 20 pages
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** the app sends the best 20 pages instead of 10. This replaces D54.
+- **Reason:** in both runs 20 pages gave at least 4 more right answers (37 against 28, and 36 against 32) and not more wrong ones.
+- **We changed the rule after seeing the result:** by the exact words of D63 we would keep 10 pages, because 20 pages did not give "not found" for one question with no answer. 10 pages fails at the same question, so in the repeat 20 pages is not worse at this. The third part of the rule should have compared the two.
+- **Not solved:** Gemini mixes up 2010 and 2020 with all three prompts we tried.
+
+### D67. New answer prompt, and try again after too many requests
+- **Date:** 2026-12-31
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** `answer.py` uses the prompt of notebook 23, which has no example line that Gemini can copy. `gemini.py` also waits and tries again after error 429 (too many requests or too much text in a minute), 30 seconds each time. Other errors, such as a wrong key, still stop at once.
+- **Reason:** Gemini copied a line of the old prompt once, and error 429 stopped notebook 23.
+- **Not proven:** that the new prompt is better. Its scores are about the same, and copying was rare with the old one.
+
 ---
 
 # Part 2: Work log
@@ -1002,3 +1017,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Questions wrong with 5, 10 and 20 pages: Amcor quick ratio, Boeing gross margin and AES inventory (Gemini says the measure is not useful or calculates wrongly), and 3M (capital-intensive).
 - Our own check is not a good sign of a right answer: of the 43 answers with a "CHECK" warning, 30 are right, and of the 65 answers with numbers and "OK", 7 are wrong. Many of the warnings come from calculated numbers.
 - The student agreed with D64 and D65. Committed and pushed notebook 22, the plan and this log at the student's request.
+- Claude created and ran `23_repeat_the_score.ipynb` (D65). It stopped after 73 of 142 answers with error 429: 20 long pages went over the free limit of 250,000 tokens a minute. The notebook now waits a minute and tries again, and it carried on from the saved answers. `gemini.py` has the same weakness, because it only tries again when Gemini is busy.
+- The question about a can of Pepsi got "not found" 5 of 5 times with the old and with the new prompt. So copying the prompt line is rare, and there is no proof that the new prompt is better.
+- Marked blind by Claude, right answers of 51 (partly right, wrong, not found):
+  - With our corrections: 10 pages 32 (10, 5, 4), 20 pages 36 (7, 5, 3).
+  - With the original FinanceBench answers: 10 pages 30 (10, 7, 4), 20 pages 34 (8, 6, 3).
+- The 20 questions with no answer: 19 of 20 "not found" with 10 pages and with 20 pages. Both fail at "What was the net income in 2010?" (American Express) and give $3,135 million, which is the net income of 2020.
+- This is not caused by the new prompt. Asked 5 times with 10 pages, the old prompt is wrong 4 times, the new one 3 times, and the new one with an extra rule about years 5 times.
+- So 20 pages passes the first two parts of D63 but not the third, and 10 pages does not pass the third part either. Claude suggested choosing 20 pages, and saying openly that this changes the third part of the rule after seeing the result. Not decided yet.
+- At the student's request, Claude made the changes of D66 and D67, with three new tests. The two tests for the new behaviour failed with the old code. All 42 tests pass, and one real question got the right answer. `search` still returns 5 pages unless we ask for more, so the app must ask for 20.
+- Committed and pushed them with notebook 23, the plan and this log. Step 5 part 2 is done.

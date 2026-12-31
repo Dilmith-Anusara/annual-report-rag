@@ -3,7 +3,7 @@ import time
 
 from dotenv import load_dotenv
 from google import genai
-from google.genai.errors import ServerError
+from google.genai.errors import ClientError, ServerError
 
 model_name = "gemini-3.5-flash-lite"
 
@@ -19,5 +19,10 @@ def ask_gemini(prompt, client, wait = 10):
       return response.text.strip()
     except ServerError:
       time.sleep(wait)
+    except ClientError as error:
+      if error.code != 429:
+        raise
 
-  raise RuntimeError("Gemini is too busy. Please try again later.")
+      time.sleep(wait * 3)
+
+  raise RuntimeError("Gemini is too busy, or we reached the free limit. Please try again later.")
