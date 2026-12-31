@@ -73,17 +73,17 @@ Get a correct answer with a page number.
   - [x] `learning/check_reply.py`: take the answer and the page number out of Gemini's reply, and check them
   - [x] `learning/answer.py`: write the prompt, ask Gemini, and give back the answer, its page and our check
   - [x] Tests for each file before starting the next one
-- [ ] 4f. Review Step 4 on real answers
+- [x] 4f. Review Step 4 on real answers *(of 10 questions: 4 right, 2 partly right, 3 wrong or not found, 1 not clear. Both questions with no answer got "not found")*
 
 **Done when:** you choose a company, type a question, and get an answer with its page, or "not found".
 
 ## Step 5: Measure and improve
 Find out how good it is, and make it better.
 
-- [ ] 1. Decide how to mark an answer right or wrong
+- [ ] 1. Decide how to mark an answer right or wrong. Some answers are only partly right, and some FinanceBench answers do not match the report
 - [ ] 2. Run the questions to get the first score. Compare 5, 10 and 20 pages
 - [ ] 3. For each wrong answer, find out whether the search or the AI failed
-- [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, and also send the last lines of the page before
+- [ ] 4. Change one thing at a time and measure again. Ideas so far: let our code do the calculations, because Gemini got the Amcor quick ratio wrong, also send the last lines of the page before, and do not warn about numbers that are already in the question
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 

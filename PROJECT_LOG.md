@@ -456,6 +456,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** one file would have four jobs. Small files are easier to read and test.
 - **Also considered:** one `answer.py`, as in the plan before.
 
+### D60. Say it clearly when an answer has no numbers to check
+- **Date:** 2026-12-31
+- **Decided by:** the student, after Claude suggested it
+- **What:** when an answer has no numbers, our check says "NO NUMBERS: read the page yourself" instead of "OK".
+- **Reason:** in notebook 20 it said "OK" for two wrong answers that have no numbers, so nothing was checked.
+- **What this does not solve:** the check still cannot tell if an answer in words is right.
+
 ---
 
 # Part 2: Work log
@@ -920,3 +927,14 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The finished file gave the same results with the real Gemini as the private copy: 18 percent, page 6, "OK" for the pie chart question, and "not found" for the tax rate question. Part 4e is done.
 - Without the step that looks for "not found", our check would say "WRONG: we did not send this page" for an honest "not found".
 - Not tested yet: all the files together, from the question to the answer. Claude suggested this for part 4f.
+- The student agreed with the plan for part 4f. Committed and pushed `answer.py`, `check_reply.py`, `report_pages.py`, their tests, the plan and this log at the student's request.
+- Part 4f: Claude created and ran `20_review_answers.ipynb` at the student's request, with every third of the 30 FinanceBench questions and 2 questions with no answer in the reports, asked once each. It uses the finished files for the whole way.
+- Result, from Claude reading the answers: 4 right (2, 6, 8, 9), 2 partly right (3, 7), 3 wrong or not found (1, 4, 5) and 1 not clear (10). Both questions with no answer got "not found". 12 questions are too few for a score.
+- Which step failed: Gemini in 3 (questions 1, 3 and 7), the search in 2 (questions 4 and 5). The student and Claude both expected more search errors. With so few questions this does not show which step is really weaker.
+- For 4 of the 10 questions the FinanceBench page was not in the 10 pages sent, but 2 of them were still answered correctly from another page (American Express page 146, Boeing page 114).
+- Two FinanceBench answers do not match the report well:
+  - Boeing tax rate: the report's own table on page 24 says (0.6)% for 2022 and 14.8% for 2021, as our app does. FinanceBench has 0.62% and -14.76%.
+  - PepsiCo restructuring costs: the income statement on page 62 has no such line, and the question says to answer 0 then. FinanceBench says $411 million, which is on pages 64 and 78.
+- Problem found: our check says "OK" for questions 1 and 5, and both are wrong. The answers have no numbers, so nothing was checked. Claude suggested that the check says "NO NUMBERS: read the page yourself" in this case. In a private copy this changes only these two results, and the old tests still pass. Not decided yet.
+- Our check also warned about "20" in question 7, but that number is from the question. This is added to the ideas for Step 5.
+- At the student's request, Claude added the fix of D60 to `check_reply.py`, with a test that failed before the fix and passes now. All 39 tests pass. Committed and pushed it with notebook 20, the plan and this log.

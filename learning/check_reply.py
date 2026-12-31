@@ -38,6 +38,9 @@ def check_page(answer, page_number, results, pages):
   if page_number not in sent_pages:
     return "WRONG: we did not send this page"
 
+  if len(get_numbers(answer)) == 0:
+    return "NO NUMBERS: read the page yourself"
+
   report = results[0]["report"]
   numbers_on_page = get_numbers(get_page_text(report, page_number, pages))
   missing = []

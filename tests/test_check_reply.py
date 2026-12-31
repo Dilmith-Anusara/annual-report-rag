@@ -33,3 +33,7 @@ def test_check_page_notices_a_wrong_number():
 
 def test_check_page_notices_a_page_we_did_not_send():
   assert check_page("Boeing has 156,000 employees.", 7, results, pages) == "WRONG: we did not send this page"
+
+
+def test_check_page_says_when_there_are_no_numbers():
+  assert check_page("Revenue went up.", 6, results, pages) == "NO NUMBERS: read the page yourself"
