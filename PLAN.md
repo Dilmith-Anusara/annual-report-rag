@@ -95,6 +95,11 @@ Find out how good it is, and make it better.
   - [x] 4d. Test the calculator with a better prompt: do not calculate margins for banks *(the line about banks works, but 25 of 39 is less than the 28 we wanted, so the calculator is not added to the app)*
   - [x] 4e. Test if our code can catch a wrong year *(not added: looking at the named page catches both mistakes we have, but 5.4% false alarms is over our limit of 5%. Gemini made this mistake only once in 24 new questions)*
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
+  - [x] 5a. Claude writes 16 questions, with the answer and the page *(the student asked Claude to write all of them)*
+  - [x] 5b. The student checks 4 of the answers in the reports
+  - [x] 5c. Lock the questions and answers before the app sees them
+  - [ ] 5d. Ask each question 3 times
+  - [ ] 5e. Mark the answers, find the cause of each mistake, and count the false alarms of year check A again
 - [ ] 6. Do a final test on questions never used before
 
 **Done when:** there is a final score and an explanation of what improved it.

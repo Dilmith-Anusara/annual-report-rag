@@ -561,6 +561,19 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** neither version passed the rule of D72. And we have looked at the 51 questions so often that we could fit the app to them.
 - **Also considered:** adding version A anyway, because 5.4% is close to 5%. That would mean changing the limit after seeing the result.
 
+### D74. Write 16 new questions
+- **Date:** 2027-01-01
+- **Decided by:** the student agreed with Claude's plan, and asked for edge cases and new areas
+- **What:** 6 questions about new areas, 6 edge cases and 4 with no answer in the report, all on the 12 reports of the app. The student writes 4 and Claude 12, and the student checks 3 of Claude's. All answers are written down before the app sees the questions. Each question is asked 3 times.
+- **Reason:** 20 of our 51 questions are about margins and ratios, and 39 need only one page. None is about employees, cyber attacks, auditors, pensions, share buybacks, buildings or competition (a rough count, by searching for words).
+- **Expected, written down before the test:** 8 or 9 of the 12 questions with an answer are right. If it is fewer than 7, or if fewer than 3 of the 4 questions with no answer get "not found", we look for the cause before the final test.
+
+### D75. Claude writes all 16 questions, and the student checks some answers
+- **Date:** 2027-01-01
+- **Decided by:** the student asked Claude to write them, because financial questions are difficult for them
+- **What:** this replaces the part of D74 where the student writes 4 questions. Claude asks the student to check 4 answers in the reports.
+- **Risk:** Claude writes the questions, knows the weak points of the app, and also marks the answers. The check by the student and writing the answers down first make this risk smaller, but do not remove it.
+
 ---
 
 # Part 2: Work log
@@ -1106,3 +1119,6 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Version A catches this mistake and the old American Express mistake. Version B catches neither, because the year is somewhere else in the 20 pages.
 - So neither version passes the rule, and two wrong-year answers are too few to judge the second part. The year check is not added to the app now. Claude suggests measuring version A again on the new questions of Step 5 part 5. Not decided yet.
 - The student agreed with D73. Notebook 28, the plan and this log are committed and pushed at the student's request.
+- Claude wrote 16 new questions in `29_new_questions.ipynb`, with the answers and pages from the reports. The app has not seen them yet.
+- The student checked four of the answers in the reports (Amcor, PepsiCo, Best Buy and Pfizer) and says that all four are correct. The other 12 were only checked by Claude. From now on the questions and answers are locked.
+- The student agreed to commit and push notebook 29 before the test, and to run the test today instead of waiting for the new free limit. About 420 of 500 requests are used (an estimate), and the test needs about 64. Every answer is saved at once, so if the limit is reached, only the missing answers are asked tomorrow.
