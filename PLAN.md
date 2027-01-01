@@ -92,7 +92,8 @@ Find out how good it is, and make it better.
   - [x] 4a. Test a prompt rule that says "calculate it" *(Gemini says "not useful" less often, but it calculates wrongly, so the score does not go up)*
   - [x] 4b. Test a calculator that Gemini can use *(no arithmetic mistakes any more, but it also calculates margins for a bank. 22 of 39 right, we wanted 25)*
   - [x] 4c. Decide how to mark an answer that uses another common formula than FinanceBench *(it also counts, if the answer shows the formula and uses it correctly)*
-  - [ ] 4d. Test the calculator with a better prompt: do not calculate margins for banks
+  - [x] 4d. Test the calculator with a better prompt: do not calculate margins for banks *(the line about banks works, but 25 of 39 is less than the 28 we wanted, so the calculator is not added to the app)*
+  - [ ] 4e. Let our code check if the year in the question is on the pages *(suggested, not agreed yet)*
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 

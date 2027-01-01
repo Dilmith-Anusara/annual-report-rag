@@ -532,6 +532,21 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **We made this rule after seeing the results:** with it, the 39 answers of notebooks 25 and 26 have 24 right (old prompt), 20 ("calculate it" prompt) and 28 (calculator). Without it, 22, 19 and 22. So it helps the calculator most. The calculator still fails part 3 of D68.
 - **Not changed:** the marks saved for notebooks 25 and 26 follow the old rules.
 
+### D70. Test the calculator with a line about banks, also on companies we never used
+- **Date:** 2027-01-01
+- **Decided by:** the student agreed with Claude's plan
+- **What:** notebook 27 adds one line to the prompt: for a bank or a bank holding company, gross margin and operating margin are not useful. It is tested on the 13 old questions and on 5 new ones about JPMorgan, PayPal and Adobe.
+- **Reason:** the student pointed out that we may be overfitting to one case. The line was written because of American Express, so it has to work for other companies too.
+- **Rule, set before the test:** keep the calculator if (1) there are no arithmetic mistakes, (2) American Express is right 6 of 6 times and JPMorgan at least 5 of 6, (3) PayPal and Adobe never get a wrong "not useful", (4) at least 28 of the 39 old answers are right and the new questions do no worse than with the app's prompt, and (5) on all 51 questions it gets at least 3 more right than the app's prompt.
+- **Cost:** these three reports can no longer be used for the final test.
+
+### D71. Leave the calculator out of the app
+- **Date:** 2027-01-01
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** the app keeps its prompt and gets no calculator. Next we plan a test of a year check in our own code.
+- **Reason:** the calculator did not pass part 4 of D70. It removed the arithmetic mistakes, but the gain in right answers is small at best (25 to 28 of 39, against 24), and it uses almost 3 times as many requests.
+- **Not proven:** that the calculator makes answers worse. The new questions gave 12 against 13 of 15, which is too close to tell.
+
 ---
 
 # Part 2: Work log
@@ -1062,3 +1077,12 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The mistakes that are left: another formula than FinanceBench (Johnson & Johnson 3, AES 1, Amcor 3), a wrong line of the table (Verizon 3), drivers left out (3M 3, Johnson & Johnson 1), a margin calculated for American Express (2), and no conclusion for Boeing (1).
 - FinanceBench does not always use the same formula: for inventory turnover the average inventory for Johnson & Johnson and the inventory at the end of the year for AES, and for the quick ratio two different formulas for Amcor and Verizon. Claude suggests a new marking rule for this. Not decided yet.
 - The student agreed with D69. Notebooks 25 and 26, the plan and this log are committed and pushed at the student's request.
+- Downloaded the reports of JPMorgan 2022 (382 pages), PayPal 2022 (134) and Adobe 2022 (99) from the FinanceBench GitHub page. The first try, from the companies' own links, saved no files. The cause was not checked.
+- Claude worked out the right answers from the reports before asking Gemini. For PayPal's working capital the balance sheet (page 61) gives $12,416 million. FinanceBench says $1.6 billion, because it leaves out cash and short-term investments. With D69 both count.
+- Claude created and ran `27_banks_and_calculator.ipynb` (69 answers, 156 requests). Parts 1 to 3 of the rule D70 pass: no arithmetic mistakes, American Express and JPMorgan 6 of 6, and no wrong "not useful" for PayPal and Adobe.
+- Part 4 fails: 25 of 39 old answers right (10 partly, 4 wrong), and 12 of 15 new ones, against 13 of 15 with the app's prompt. So the calculator is not added to the app, and part 5 was not run.
+- Counting four answers that were close to right would give 29 of 39, but the new questions would still fail.
+- Gemini often calculates correctly and then does not use the result. Boeing: 2 of 3 answers still say "not useful". Adobe: 2 of 3 still say "improving" after calculating a drop.
+- The app's prompt got JPMorgan right 6 of 6 times without the line about banks. It said "not found" for Adobe 2 of 3 times, although the right page was sent.
+- Claude had guessed that PayPal would be the hardest. It was right 12 of 12 times, and Adobe was the hardest.
+- The student agreed with D71. Notebook 27, the plan and this log are committed and pushed at the student's request.
