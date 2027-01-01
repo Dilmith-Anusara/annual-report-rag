@@ -547,6 +547,20 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** the calculator did not pass part 4 of D70. It removed the arithmetic mistakes, but the gain in right answers is small at best (25 to 28 of 39, against 24), and it uses almost 3 times as many requests.
 - **Not proven:** that the calculator makes answers worse. The new questions gave 12 against 13 of 15, which is too close to tell.
 
+### D72. Test a year check in our own code
+- **Date:** 2027-01-01
+- **Decided by:** the student agreed with Claude's plan
+- **What:** notebook 28 tests if our code can warn when the year in the question is missing, (A) on the page that Gemini names or (B) on all 20 pages. "FY22" is read as 2022.
+- **Reason:** Gemini gave the net income of 2020 when we asked for 2010. Such an answer looks correct.
+- **Rule, set before the test:** add it to the app if one version warns on at most 5% of the right answers and catches at least 80% of the answers with a wrong year. With fewer than 5 wrong-year answers we cannot judge the second part.
+
+### D73. Leave the year check out for now, and write new questions next
+- **Date:** 2027-01-01
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** the app gets no year check now. We stop improving on the 51 questions and go to Step 5 part 5. There we measure version A of the year check again.
+- **Reason:** neither version passed the rule of D72. And we have looked at the 51 questions so often that we could fit the app to them.
+- **Also considered:** adding version A anyway, because 5.4% is close to 5%. That would mean changing the limit after seeing the result.
+
 ---
 
 # Part 2: Work log
@@ -1086,3 +1100,9 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The app's prompt got JPMorgan right 6 of 6 times without the line about banks. It said "not found" for Adobe 2 of 3 times, although the right page was sent.
 - Claude had guessed that PayPal would be the hardest. It was right 12 of 12 times, and Adobe was the hardest.
 - The student agreed with D71. Notebook 27, the plan and this log are committed and pushed at the student's request.
+- Claude created and ran `28_year_check.ipynb` (D72). It used 48 requests, not the 24 that Claude had announced, because each new question is also rewritten for the search.
+- False alarms on 74 right answers: version A 4 (5.4%, from two questions), version B none.
+- Claude wrote 24 questions about years that the reports have no number for. Gemini said "not found" 23 times. For AES it gave $11,141 million for 2011, which is the revenue of 2021.
+- Version A catches this mistake and the old American Express mistake. Version B catches neither, because the year is somewhere else in the 20 pages.
+- So neither version passes the rule, and two wrong-year answers are too few to judge the second part. The year check is not added to the app now. Claude suggests measuring version A again on the new questions of Step 5 part 5. Not decided yet.
+- The student agreed with D73. Notebook 28, the plan and this log are committed and pushed at the student's request.

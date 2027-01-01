@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 4
+**We are here:** Step 5, part 5
 
 ---
 
@@ -88,12 +88,12 @@ Find out how good it is, and make it better.
   - [x] 2a. Run and mark all questions once *(right answers of 51: 27 with 5 pages, 28 with 10 and 37 with 20)*
   - [x] 2b. Choose the number of pages *(20 pages: 37 and 36 right in two runs, against 28 and 32 with 10 pages)*
 - [x] 3. For each wrong answer, find out whether the search or the AI failed *(of 15 answers that are not right, Gemini caused 11 and the search 4)*
-- [ ] 4. Change one thing at a time and measure again. Start with questions that need a calculation: Gemini says "not useful" or calculates wrongly for 5 of 6. Other ideas so far: let our code do the calculations, also send the last lines of the page before, and do not warn about numbers that are already in the question, and let our code check if the year in the question is on the pages, because Gemini mixed up 2010 and 2020
+- [x] 4. Change one thing at a time and measure again. Start with questions that need a calculation: Gemini says "not useful" or calculates wrongly for 5 of 6. Other ideas so far: let our code do the calculations, also send the last lines of the page before, and do not warn about numbers that are already in the question, and let our code check if the year in the question is on the pages, because Gemini mixed up 2010 and 2020
   - [x] 4a. Test a prompt rule that says "calculate it" *(Gemini says "not useful" less often, but it calculates wrongly, so the score does not go up)*
   - [x] 4b. Test a calculator that Gemini can use *(no arithmetic mistakes any more, but it also calculates margins for a bank. 22 of 39 right, we wanted 25)*
   - [x] 4c. Decide how to mark an answer that uses another common formula than FinanceBench *(it also counts, if the answer shows the formula and uses it correctly)*
   - [x] 4d. Test the calculator with a better prompt: do not calculate margins for banks *(the line about banks works, but 25 of 39 is less than the 28 we wanted, so the calculator is not added to the app)*
-  - [ ] 4e. Let our code check if the year in the question is on the pages *(suggested, not agreed yet)*
+  - [x] 4e. Test if our code can catch a wrong year *(not added: looking at the named page catches both mistakes we have, but 5.4% false alarms is over our limit of 5%. Gemini made this mistake only once in 24 new questions)*
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 
