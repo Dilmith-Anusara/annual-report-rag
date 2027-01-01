@@ -89,6 +89,10 @@ Find out how good it is, and make it better.
   - [x] 2b. Choose the number of pages *(20 pages: 37 and 36 right in two runs, against 28 and 32 with 10 pages)*
 - [x] 3. For each wrong answer, find out whether the search or the AI failed *(of 15 answers that are not right, Gemini caused 11 and the search 4)*
 - [ ] 4. Change one thing at a time and measure again. Start with questions that need a calculation: Gemini says "not useful" or calculates wrongly for 5 of 6. Other ideas so far: let our code do the calculations, also send the last lines of the page before, and do not warn about numbers that are already in the question, and let our code check if the year in the question is on the pages, because Gemini mixed up 2010 and 2020
+  - [x] 4a. Test a prompt rule that says "calculate it" *(Gemini says "not useful" less often, but it calculates wrongly, so the score does not go up)*
+  - [x] 4b. Test a calculator that Gemini can use *(no arithmetic mistakes any more, but it also calculates margins for a bank. 22 of 39 right, we wanted 25)*
+  - [x] 4c. Decide how to mark an answer that uses another common formula than FinanceBench *(it also counts, if the answer shows the formula and uses it correctly)*
+  - [ ] 4d. Test the calculator with a better prompt: do not calculate margins for banks
 - [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
 - [ ] 6. Do a final test on questions never used before
 
@@ -139,3 +143,4 @@ Make a website people can use.
 | 2026-12-30 | In Step 4, add the chart numbers in part 4e instead of 4d | Gemini reads them correctly, but changing the page text would also change some chunks, so their saved embeddings would no longer match. The numbers can be added when we send the page to Gemini |
 | 2026-12-31 | In Step 4 part 4e, write three small files instead of one `answer.py` | One file would have four jobs. Small files are easier to read and test one by one |
 | 2026-12-31 | Send Gemini 20 pages instead of 10 | In two runs it gave at least 4 more right answers of 51 and not more wrong ones |
+| 2027-01-01 | In Step 5 part 4, test a calculator that Gemini can use, instead of calculating with our code afterwards | The student's idea. Gemini calculated 9 of 18 times wrongly, and with a tool it sees the result before it writes its conclusion |

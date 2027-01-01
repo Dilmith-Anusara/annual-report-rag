@@ -516,6 +516,22 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** Gemini copied a line of the old prompt once, and error 429 stopped notebook 23.
 - **Not proven:** that the new prompt is better. Its scores are about the same, and copying was rare with the old one.
 
+### D68. Test a calculator that Gemini can use
+- **Date:** 2027-01-01
+- **Decided by:** the student's idea, Claude checked it and the student agreed to the test
+- **What:** test a small Python calculator as a tool for Gemini, in notebook 26.
+- **Reason:** 9 of 18 calculations by Gemini in notebook 25 were wrong, although it had named the numbers itself.
+- **Also considered:** Gemini picks the numbers and our code calculates afterwards (Claude's earlier plan). But then Gemini writes its conclusion before it knows the result. Python's `eval` for the calculator was ruled out, because it runs any code it is given.
+- **Rule, set before the test:** keep it if there are no arithmetic mistakes, at least 25 of 39 answers are right, and the American Express questions stay right (6 of 6).
+
+### D69. Marking rule 9: another common formula also counts
+- **Date:** 2027-01-01
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** if the question does not say which formula to use, another common formula also counts, as long as the answer shows it and uses it correctly. The rule counts for all prompts. It adds to the rules of D61 and D64.
+- **Reason:** FinanceBench does not always use the same formula. No single formula for inventory turnover gives its answer for both Johnson & Johnson and AES.
+- **We made this rule after seeing the results:** with it, the 39 answers of notebooks 25 and 26 have 24 right (old prompt), 20 ("calculate it" prompt) and 28 (calculator). Without it, 22, 19 and 22. So it helps the calculator most. The calculator still fails part 3 of D68.
+- **Not changed:** the marks saved for notebooks 25 and 26 follow the old rules.
+
 ---
 
 # Part 2: Work log
@@ -1032,3 +1048,17 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - The student saw that four of the five wrong answers have the same cause ("it is not relevant").
 - Of the 11 questions that offer "not useful" as a way out and where this is not the right answer, 5 can be answered with numbers or text printed in the report, and Gemini answers these. The other 6 need a calculation, and 5 of them go wrong. Claude's guess, not tested yet: Gemini takes the way out when it would have to calculate.
 - The student agreed with the plan for Step 5 part 4: test one new prompt rule for questions that need a calculation, on the 13 questions that offer "not useful" as a way out, 3 times with the old and 3 times with the new prompt. The rule, set before: (1) "not useful" as a wrong answer at most half as often, (2) the two American Express questions stay right, (3) then all 51 questions again, and the score must not go down. Committed and pushed notebook 24, the plan and this log.
+- Claude created `25_calculation_prompt.ipynb` and ran round 1 of 3 (26 answers saved). About 470 of the 500 free Gemini requests of the day are used, by our own count. The limit resets at midnight Pacific time, which is 13:30 here. Rounds 2 and 3 (52 requests) run after that. Nothing is marked before all three rounds are done.
+
+### 2027-01-01
+- Ran rounds 2 and 3 of `25_calculation_prompt.ipynb`. Claude marked all 78 answers blind and saved the marks before using the key. Right answers of 39 (partly right, wrong, not found): old prompt 22 (6, 11, 0), new prompt 19 (11, 8, 1).
+- "Not useful" as a wrong answer: 10 times with the old prompt and 4 times with the new one. The American Express questions stayed right (6 of 6 with both). So parts 1 and 2 of the rule pass. Part 1 passes narrowly: two AES answers say "not meaningful" but give the right number, and Claude marked them partly right. Counted as "not useful" it would be 6, and part 1 would fail.
+- Gemini often calculates wrongly with the numbers it names itself: 7 of 12 calculations with the new prompt and 2 of 6 with the old one.
+- Part 3: all 51 questions with the new prompt and 20 pages. Claude mixed them with the old prompt's answers from notebook 23 and marked all 102 blind. With our corrections: new prompt 36 right (7 partly, 5 wrong, 3 not found), old prompt 38 (5, 5, 3). With the original FinanceBench answers: 35 with both.
+- In notebook 23 Claude gave the same old answers 36 right, and now 38. So a difference of 2 is within Claude's own marking error. The new prompt is not shown to be better, and Claude suggests not using it alone.
+- The student asked if Gemini could use a calculator made with Python (D68).
+- Claude created and ran `26_calculator_tool.ipynb`. The calculator stops dangerous formulas, and our model can use it. All 39 answers used it. It took 102 requests instead of 39.
+- Result: 22 of 39 right (9 partly, 8 wrong), no arithmetic mistakes, American Express 4 of 6. So part 1 of the rule passes and parts 2 and 3 fail. The calculator is not kept with this prompt. These marks are less blind, because all answers came from the same prompt.
+- The mistakes that are left: another formula than FinanceBench (Johnson & Johnson 3, AES 1, Amcor 3), a wrong line of the table (Verizon 3), drivers left out (3M 3, Johnson & Johnson 1), a margin calculated for American Express (2), and no conclusion for Boeing (1).
+- FinanceBench does not always use the same formula: for inventory turnover the average inventory for Johnson & Johnson and the inventory at the end of the year for AES, and for the quick ratio two different formulas for Amcor and Verizon. Claude suggests a new marking rule for this. Not decided yet.
+- The student agreed with D69. Notebooks 25 and 26, the plan and this log are committed and pushed at the student's request.
