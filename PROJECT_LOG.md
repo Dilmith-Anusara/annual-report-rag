@@ -582,6 +582,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** both misses in notebook 29 come from the search. Word search was dropped in D52, but that was measured with only the best 5 pages.
 - **Also considered:** fixing only the two PepsiCo questions. That would fit the app to questions we already know.
 
+### D77. Keep the search by meaning, and fix the number check next
+- **Date:** 2027-01-02
+- **Decided by:** the student agreed with Claude's suggestion
+- **What:** the app keeps sending the best 20 pages by meaning, without word search. Next we look at the number check in `check_reply.py`.
+- **Reason:** word search found 2 and 1 more of the 63 old questions, and the rule of D76 asked for 3. The number check warned on 10 of 31 right answers in notebook 29.
+- **Also considered:** switching to B (15 by meaning, 5 by words), because it won 3 questions and lost none. That would mean changing the rule after seeing the result.
+
 ---
 
 # Part 2: Work log
@@ -1143,3 +1150,10 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 
 - After the free limit was reset, Claude ran the 4 missing tries of notebook 29. With the right page put in by hand, Gemini answers both PepsiCo questions correctly, 3 of 3 times each. So the search is the only cause of the two misses.
 - Notebook 29 is finished, with a summary. Step 5 part 5 is done. The student has not yet checked Claude's mark for Best Buy.
+- The student agreed with D76. Notebook 29, the plan and this log were committed and pushed before the test.
+- Claude created and ran `30_word_search_20_pages.ipynb` (20 requests). The computer picked random pages, and Claude wrote 20 new questions from them before any search.
+- Result, right page in the 20 pages: A (by meaning) 55 of 63 old and 17 of 20 new questions, B (15 by meaning, 5 by words) 57 and 18, C (shared ranking) 56 and 18. B and C find 2 and 1 more old questions than A, and the rule asked for 3. So by the rule we do not switch.
+- B wins 3 questions and loses none. That can still be luck: about 1 chance in 8 if A and B are equally good.
+- No version finds PepsiCo page 76 (research and development). It is at place 109 by meaning and 34 by words.
+- Claude suggests keeping A, and fixing the number check next, because it warned on 10 of 31 right answers. Not decided yet.
+- The student agreed with D77. Notebook 30, the plan and this log are committed and pushed at the student's request.

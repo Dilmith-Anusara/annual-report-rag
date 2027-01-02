@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 6
+**We are here:** Step 5, part 7
 
 ---
 
@@ -100,11 +100,12 @@ Find out how good it is, and make it better.
   - [x] 5c. Lock the questions and answers before the app sees them
   - [x] 5d. Ask each question 3 times *(10 of 12 questions with an answer are right, and 4 of 4 with no answer)*
   - [x] 5e. Mark the answers, find the cause of each mistake, and count the false alarms of year check A again *(both misses come from the search. Year check A: no false alarms on 31 right answers)*
-- [ ] 6. Improve the search, because both misses in part 5 come from it
-  - [ ] 6a. Write 20 new questions with only the right page, and lock them
-  - [ ] 6b. Compare 20 pages by meaning with two ways that also use word search
-  - [ ] 6c. Decide with our rule (D76). If we switch, check that the answers get better too
-- [ ] 7. Do a final test on questions never used before
+- [x] 6. Improve the search, because both misses in part 5 come from it *(tested, but not changed)*
+  - [x] 6a. Write 20 new questions with only the right page, and lock them
+  - [x] 6b. Compare 20 pages by meaning with two ways that also use word search *(55 of 63 old questions by meaning, 57 and 56 with word search, and our rule asked for 58)*
+  - [x] 6c. Decide with our rule (D76) *(no switch: the app keeps 20 pages by meaning)*
+- [ ] 7. Fix the number check, because it warns on 10 of 31 right answers
+- [ ] 8. Do a final test on questions never used before
 
 **Done when:** there is a final score and an explanation of what improved it.
 
@@ -155,3 +156,4 @@ Make a website people can use.
 | 2026-12-31 | Send Gemini 20 pages instead of 10 | In two runs it gave at least 4 more right answers of 51 and not more wrong ones |
 | 2027-01-01 | In Step 5 part 4, test a calculator that Gemini can use, instead of calculating with our code afterwards | The student's idea. Gemini calculated 9 of 18 times wrongly, and with a tool it sees the result before it writes its conclusion |
 | 2027-01-02 | Add a part to Step 5 to improve the search. The final test becomes part 7 | Both misses on the new questions come from the search: the right page was not in the 20 pages |
+| 2027-01-02 | Add a part to Step 5 to fix the number check. The final test becomes part 8 | It warned on 10 of 31 right answers, and people stop reading warnings that are often wrong |
