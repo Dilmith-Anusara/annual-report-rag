@@ -25,6 +25,6 @@ def answer_question(question, company, results, pages, client):
 
   answer = get_answer(reply)
   page_number = get_page(reply)
-  check = check_page(answer, page_number, results, pages)
+  check = check_page(answer, page_number, results, pages, question)
 
   return {"answer": answer, "page": page_number, "check": check}

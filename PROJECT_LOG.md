@@ -1185,3 +1185,12 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Number check on 59 right answers and 230 planted mistakes: A 13.6% false alarms and 93.9% caught, E 5.1% and 92.6%. E passes the rule of D79, so it goes into the app.
 - These answers are easier than those of notebook 31. On those 105 answers E warns on 11.4% and A on 39.0%. That is not a fair test for E, because it was made after seeing them.
 - The student agreed to put version E in `check_reply.py` in four small steps, and types the code. Notebook 32, the plan and this log are committed and pushed at the student's request.
+- The student typed step 1 of the new number check (`write_years_in_full` in `check_reply.py`). It works, and the 11 tests of `check_reply.py` and `answer.py` pass.
+- Before giving step 2, Claude tested the notebook code with unusual numbers and found two problems: "31.12.2022" makes it crash, and a made-up 0 is always accepted. The code for the app fixes both, and all scores of notebook 32 stay the same.
+- The student typed step 2 (`to_float`, `count_decimals` and `can_calculate`). It works, and the 11 tests still pass. With this typed code, Claude's code for step 3 gives the same scores as notebook 32: 3 of 59 false alarms and 213 of 230 planted mistakes caught.
+- The student typed step 3a (`is_short` and `find_missing`). It works, and the 11 tests still pass.
+- At the student's request, Claude made the changes of step 3b in `check_reply.py` and `answer.py`. The app now uses the new number check. On the answers of notebook 32 it gives the same result: 3 of 59 false alarms and 213 of 230 planted mistakes caught.
+- As expected, 4 old tests in `test_check_reply.py` fail now, because they call `check_page` without the question. They are changed in step 4.
+- At the student's request, Claude changed the 4 old tests in `test_check_reply.py` (they now give the question to `check_page`) and added 6 new ones. All 48 tests of the project pass. On a copy, Claude broke the code on purpose in 7 ways, and each time exactly one test failed.
+- Claude ran the whole app on 4 Boeing questions (8 requests). Revenue, backlog divided by revenue (6.07) and employees are right, with the check "OK". A question about buying Netflix gives "not found". 4 planted wrong numbers in these answers all get a warning. This is only a small check that the parts work together, not a new score.
+- Step 5 part 7 is done. The new number check, its tests, the plan and this log are committed and pushed at the student's request.

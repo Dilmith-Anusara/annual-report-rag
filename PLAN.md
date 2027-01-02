@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 7
+**We are here:** Step 5, part 8
 
 ---
 
@@ -104,10 +104,10 @@ Find out how good it is, and make it better.
   - [x] 6a. Write 20 new questions with only the right page, and lock them
   - [x] 6b. Compare 20 pages by meaning with two ways that also use word search *(55 of 63 old questions by meaning, 57 and 56 with word search, and our rule asked for 58)*
   - [x] 6c. Decide with our rule (D76) *(no switch: the app keeps 20 pages by meaning)*
-- [ ] 7. Fix the number check, because it warns on 10 of 31 right answers
+- [x] 7. Fix the number check, because it warns on 10 of 31 right answers
   - [x] 7a. Compare three versions of the check *(none passes: fewer false alarms also means that more mistakes are missed, because short numbers such as 47 are nearly always somewhere on 20 pages)*
   - [x] 7b. Test one last version on new answers *(version E passes: 5.1% false alarms and 92.6% of the planted mistakes caught)*
-  - [ ] 7c. Put version E in `learning/check_reply.py`, typed by the student, with tests
+  - [x] 7c. Put version E in `learning/check_reply.py`, with tests *(steps 1 to 3a typed by the student, the rest by Claude at the student's request. All 48 tests pass)*
 - [ ] 8. Do a final test on questions never used before
 
 **Done when:** there is a final score and an explanation of what improved it.
