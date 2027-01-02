@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 5
+**We are here:** Step 5, part 6
 
 ---
 
@@ -94,13 +94,17 @@ Find out how good it is, and make it better.
   - [x] 4c. Decide how to mark an answer that uses another common formula than FinanceBench *(it also counts, if the answer shows the formula and uses it correctly)*
   - [x] 4d. Test the calculator with a better prompt: do not calculate margins for banks *(the line about banks works, but 25 of 39 is less than the 28 we wanted, so the calculator is not added to the app)*
   - [x] 4e. Test if our code can catch a wrong year *(not added: looking at the named page catches both mistakes we have, but 5.4% false alarms is over our limit of 5%. Gemini made this mistake only once in 24 new questions)*
-- [ ] 5. Write 10 to 20 new questions, including some with no answer in the reports
+- [x] 5. Write 10 to 20 new questions, including some with no answer in the reports
   - [x] 5a. Claude writes 16 questions, with the answer and the page *(the student asked Claude to write all of them)*
   - [x] 5b. The student checks 4 of the answers in the reports
   - [x] 5c. Lock the questions and answers before the app sees them
-  - [ ] 5d. Ask each question 3 times
-  - [ ] 5e. Mark the answers, find the cause of each mistake, and count the false alarms of year check A again
-- [ ] 6. Do a final test on questions never used before
+  - [x] 5d. Ask each question 3 times *(10 of 12 questions with an answer are right, and 4 of 4 with no answer)*
+  - [x] 5e. Mark the answers, find the cause of each mistake, and count the false alarms of year check A again *(both misses come from the search. Year check A: no false alarms on 31 right answers)*
+- [ ] 6. Improve the search, because both misses in part 5 come from it
+  - [ ] 6a. Write 20 new questions with only the right page, and lock them
+  - [ ] 6b. Compare 20 pages by meaning with two ways that also use word search
+  - [ ] 6c. Decide with our rule (D76). If we switch, check that the answers get better too
+- [ ] 7. Do a final test on questions never used before
 
 **Done when:** there is a final score and an explanation of what improved it.
 
@@ -150,3 +154,4 @@ Make a website people can use.
 | 2026-12-31 | In Step 4 part 4e, write three small files instead of one `answer.py` | One file would have four jobs. Small files are easier to read and test one by one |
 | 2026-12-31 | Send Gemini 20 pages instead of 10 | In two runs it gave at least 4 more right answers of 51 and not more wrong ones |
 | 2027-01-01 | In Step 5 part 4, test a calculator that Gemini can use, instead of calculating with our code afterwards | The student's idea. Gemini calculated 9 of 18 times wrongly, and with a tool it sees the result before it writes its conclusion |
+| 2027-01-02 | Add a part to Step 5 to improve the search. The final test becomes part 7 | Both misses on the new questions come from the search: the right page was not in the 20 pages |

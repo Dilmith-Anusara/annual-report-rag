@@ -574,6 +574,14 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **What:** this replaces the part of D74 where the student writes 4 questions. Claude asks the student to check 4 answers in the reports.
 - **Risk:** Claude writes the questions, knows the weak points of the app, and also marks the answers. The check by the student and writing the answers down first make this risk smaller, but do not remove it.
 
+### D76. Test word search again, now with 20 pages
+- **Date:** 2027-01-02
+- **Decided by:** the student agreed with Claude's plan
+- **What:** compare three ways to fill the 20 pages: A) 20 by meaning (now), B) 15 by meaning and 5 by words, C) both searches in one shared ranking. We count how often the right page is found, on the 63 old questions that have an answer and on 20 new questions that are written down first.
+- **Rule, set before any result:** switch only if B or C finds at least 3 more of the 63 old questions than A, and at least as many of the 20 new ones. If both pass, take the one that finds more in total. If we switch, we still check that the answers get better too.
+- **Reason:** both misses in notebook 29 come from the search. Word search was dropped in D52, but that was measured with only the best 5 pages.
+- **Also considered:** fixing only the two PepsiCo questions. That would fit the app to questions we already know.
+
 ---
 
 # Part 2: Work log
@@ -1122,3 +1130,16 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Claude wrote 16 new questions in `29_new_questions.ipynb`, with the answers and pages from the reports. The app has not seen them yet.
 - The student checked four of the answers in the reports (Amcor, PepsiCo, Best Buy and Pfizer) and says that all four are correct. The other 12 were only checked by Claude. From now on the questions and answers are locked.
 - The student agreed to commit and push notebook 29 before the test, and to run the test today instead of waiting for the new free limit. About 420 of 500 requests are used (an estimate), and the test needs about 64. Every answer is saved at once, so if the limit is reached, only the missing answers are asked tomorrow.
+- The student guessed that the edge cases would be the hardest group. Claude guessed the same, with Boeing as the hardest question and the spelling mistakes as the easiest.
+- Claude ran the 16 new questions 3 times with the app's prompt and 20 pages. All 48 answers are saved. Claude marked them while knowing the right answers, so this is not blind marking.
+- Result: 10 of the 12 questions with an answer are right all 3 times (we expected 8 or 9). All 4 questions with no answer are right all 3 times. New areas and edge cases score the same: 5 of 6 each. So both guesses were wrong: Boeing was right 3 of 3 times, and the question with spelling mistakes was not answered.
+- The two misses are both about PepsiCo. Auditor: partly right 3 times, because the year 1990 is missing. Research and development: "not found" 3 times, although page 76 has $771 million. In both cases the search did not put the right page in the 20 pages: it is at place 191 and 109. The spelling mistakes are not the cause: the plain question puts page 76 at place 72 with the mistakes and 79 without them.
+- When Claude put the right page in by hand, Gemini answered both questions correctly, but only once each. The other 4 of these 6 requests failed, because the free limit of 500 requests was reached (Google's error message says so). They run after the limit resets.
+- Year check A: no false alarms on the 31 right answers that name a page (for 22 of them the question has a year). Together with notebook 28 that is 4 of 105, or 3.8%. There was no new wrong year, so we still cannot judge if it catches enough mistakes.
+- The number check that is already in the app warned on 10 of these 31 right answers. The reasons: a number from another of the 20 pages, a number that Gemini calculated, and the "20" of "FY20".
+- The answer key for Best Buy was not complete: the report also gives $1,014 million as the cash that was paid (page 42). All 3 answers give both numbers and count as right. The key was not changed.
+
+### 2027-01-02
+
+- After the free limit was reset, Claude ran the 4 missing tries of notebook 29. With the right page put in by hand, Gemini answers both PepsiCo questions correctly, 3 of 3 times each. So the search is the only cause of the two misses.
+- Notebook 29 is finished, with a summary. Step 5 part 5 is done. The student has not yet checked Claude's mark for Best Buy.
