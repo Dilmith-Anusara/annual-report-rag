@@ -6,7 +6,7 @@ This is a personal project to practise coding and learn about AI.
 
 **How this plan changes:** at the end of each step we ask what we learned and what we missed. If something new is needed, it is added here with the reason, and logged in `PROJECT_LOG.md`.
 
-**We are here:** Step 5, part 8
+**We are here:** Step 5 is done, Step 6 is next
 
 ---
 
@@ -108,7 +108,12 @@ Find out how good it is, and make it better.
   - [x] 7a. Compare three versions of the check *(none passes: fewer false alarms also means that more mistakes are missed, because short numbers such as 47 are nearly always somewhere on 20 pages)*
   - [x] 7b. Test one last version on new answers *(version E passes: 5.1% false alarms and 92.6% of the planted mistakes caught)*
   - [x] 7c. Put version E in `learning/check_reply.py`, with tests *(steps 1 to 3a typed by the student, the rest by Claude at the student's request. All 48 tests pass)*
-- [ ] 8. Do a final test on questions never used before
+- [x] 8. Do a final test on questions never used before *(final score: 10 of 18 questions right all 3 times. Arithmetic is the biggest problem)*
+  - [x] 8a. Let the computer choose reports of companies that we never used *(16 reports with 18 questions, instead of about 5 reports, because most reports have only one question)*
+  - [x] 8b. Lock the questions, the marking rules and the expected score *(we expected 11 or 12 of 18)*
+  - [x] 8c. Read the new reports and make their embeddings
+  - [x] 8d. Ask each question 3 times
+  - [x] 8e. Mark the answers and find the cause of each miss *(9 of the 10 wrong answers are wrong arithmetic with the right numbers)*
 
 **Done when:** there is a final score and an explanation of what improved it.
 

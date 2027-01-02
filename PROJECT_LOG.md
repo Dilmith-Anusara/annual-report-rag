@@ -605,6 +605,15 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Rule, set before any result:** the same as D78: warn on at most 10% of the right answers, and catch at least 90% of the planted mistakes. If E fails, we keep A and move on.
 - **Reason:** no version passed in notebook 31. A version made after seeing the answers needs other answers for a fair test.
 
+### D80. The final test, on companies that we never used
+- **Date:** 2027-01-02
+- **Decided by:** the student agreed with the plan and asked Claude to do all five steps. Claude changed the number of reports
+- **What:** one random annual report from each of the 16 companies in FinanceBench that we never used, with all 18 FinanceBench questions about them. The app is locked at commit `872a129`. Each question is asked 3 times.
+- **Changed from the plan:** the plan said about 5 reports. Most unused reports have only one question, so that would give about 6 questions, too few for a score.
+- **Rules, set before any answer:** the 9 marking rules we already have. The main score is the number of questions that are right all 3 times. The number of right answers of 54 is shown too. For the two Ulta Beauty questions the right answer is "none", and "not found" does not count as right there. There is no pass mark, because this is a measurement and not a choice. After the test we do not change the app and run these questions again.
+- **What Claude expects:** 11 or 12 of 18 right. About 6 of the 7 simple questions and about half of the 11 questions that need a calculation, because Gemini often calculated wrongly before.
+- **Also considered:** all 43 unused questions about these companies. Using only 18 keeps the other 25 unseen for a later test.
+
 ---
 
 # Part 2: Work log
@@ -1194,3 +1203,13 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - At the student's request, Claude changed the 4 old tests in `test_check_reply.py` (they now give the question to `check_page`) and added 6 new ones. All 48 tests of the project pass. On a copy, Claude broke the code on purpose in 7 ways, and each time exactly one test failed.
 - Claude ran the whole app on 4 Boeing questions (8 requests). Revenue, backlog divided by revenue (6.07) and employees are right, with the check "OK". A question about buying Netflix gives "not found". 4 planted wrong numbers in these answers all get a warning. This is only a small check that the parts work together, not a new score.
 - Step 5 part 7 is done. The new number check, its tests, the plan and this log are committed and pushed at the student's request.
+- The student answered why a second score on the same questions is less honest: it is not blind any more, because we know what to test. That is right.
+- The student asked Claude to do all five steps of the final test (D80). The computer picked 16 reports with 18 questions. 11 of them need a calculation, much more than in our 51 questions.
+- Claude downloaded the 16 reports from the FinanceBench GitHub page (2,113 pages, 6,471 chunks) and made the embeddings.
+- Before Gemini saw a question, Claude worked out all 18 answers again from the report pages. They all agree with FinanceBench, so the key was not changed.
+- Claude created and ran `33_final_test.ipynb` (D80, 78 requests). The app was not changed. Final score: 10 of 18 questions are right all 3 times: 5 of 7 simple ones and 5 of 11 with a calculation. Of the 54 answers 36 are right, 1 partly right, 10 wrong and 7 "not found". Claude had expected 11 or 12 of 18.
+- In 9 of the 10 wrong answers Gemini used the right numbers and calculated wrongly. In the other one (Netflix) it used a wrong formula.
+- The search found all the pages for 16 of 18 questions. For the two Activision Blizzard questions one page was at place 32 and 22. With that page put in by hand, only 2 of 6 answers are right, because Gemini then calculates wrongly.
+- The new number check warned on 12 of 36 right answers (33%), much more than the 5.1% of notebook 32, because it cannot check a calculation with more than one step. It warned on 8 of the 10 wrong answers.
+- Two marks were close: General Mills (54.01% instead of 54.03%, marked right because the question asks for 0.54) and one Ulta Beauty answer (right, but with a stock symbol that is not in the report, marked partly right). If the Ulta Beauty answer counted as right, the score would be 11 of 18. Claude marked while knowing the answers, and the student has not checked any marks yet.
+- The student agreed to commit and push notebook 33, the plan and this log, and then to see the plan for Step 6. The student did not say how to mark the Ulta Beauty answer, so it stays partly right.
