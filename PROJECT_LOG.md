@@ -589,6 +589,22 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - **Reason:** word search found 2 and 1 more of the 63 old questions, and the rule of D76 asked for 3. The number check warned on 10 of 31 right answers in notebook 29.
 - **Also considered:** switching to B (15 by meaning, 5 by words), because it won 3 questions and lost none. That would mean changing the rule after seeing the result.
 
+### D78. How we test a better number check
+- **Date:** 2027-01-02
+- **Decided by:** the student agreed with Claude's plan
+- **What:** compare three versions. A) look only on the page that Gemini names (now). B) look on all 20 pages, and read "FY20" as the year 2020. C) like B, but also accept a number that our code can calculate from two other numbers in the answer.
+- **Rule, set before any result:** a version must warn on at most 10% of our 105 right answers that name a page, and catch at least 90% of planted mistakes (right answers where the code changes one digit). If more than one passes, take the simplest. If none passes, keep A and look at why.
+- **Reason:** A warned on 10 of 31 right answers in notebook 29. Looking on more pages should warn less, but it can miss more mistakes, so we measure both.
+- **Limit:** a real number from the wrong row of a table is on the page, so no version can notice it.
+
+### D79. One last test for a better number check, on new answers
+- **Date:** 2027-01-02
+- **Decided by:** the student agreed with Claude's plan
+- **What:** version E. Long numbers (4 digits or more) and numbers with a decimal point may be on any of the 20 pages. Short whole numbers must be on the named page or in the question. Numbers that our code can calculate from two other numbers in the answer are accepted.
+- **Tested on:** the 20 questions of notebook 30, which Gemini has not answered yet, each asked 2 times, and the 25 right answers of notebook 27 about JPMorgan, PayPal and Adobe. E was not made with these answers.
+- **Rule, set before any result:** the same as D78: warn on at most 10% of the right answers, and catch at least 90% of the planted mistakes. If E fails, we keep A and move on.
+- **Reason:** no version passed in notebook 31. A version made after seeing the answers needs other answers for a fair test.
+
 ---
 
 # Part 2: Work log
@@ -1157,3 +1173,9 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - No version finds PepsiCo page 76 (research and development). It is at place 109 by meaning and 34 by words.
 - Claude suggests keeping A, and fixing the number check next, because it warned on 10 of 31 right answers. Not decided yet.
 - The student agreed with D77. Notebook 30, the plan and this log are committed and pushed at the student's request.
+- The student agreed with D78. Claude created and ran `31_number_check.ipynb` (no Gemini requests), with 105 right answers and 425 planted mistakes.
+- Result, false alarms and caught mistakes: A (named page, now) 39.0% and 95.8%, B (all 20 pages) 14.3% and 75.1%, C (B with calculations) 8.6% and 74.6%. The rule asked for at most 10% and at least 90%, so no version passes and A stays for now.
+- Reason: short whole numbers. A random number like 47 is on the 20 pages in 67% of the tries, a number like 4,731 in 1%.
+- Claude tried one more idea after seeing these results, D: long numbers on all 20 pages, short numbers only on the named page, calculations accepted. It gives 15.2% and 93.9%. It was made after seeing these answers, so these scores are not a fair test, and it does not pass either.
+- On answers marked wrong, A warns on 5 of 10, and B and C on 1 of 10. Most wrong answers use real numbers from the pages, so a number check cannot find them.
+- The student agreed with D79. Notebook 31, the plan and this log are committed and pushed at the student's request.

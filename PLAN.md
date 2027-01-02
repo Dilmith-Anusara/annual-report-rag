@@ -105,6 +105,8 @@ Find out how good it is, and make it better.
   - [x] 6b. Compare 20 pages by meaning with two ways that also use word search *(55 of 63 old questions by meaning, 57 and 56 with word search, and our rule asked for 58)*
   - [x] 6c. Decide with our rule (D76) *(no switch: the app keeps 20 pages by meaning)*
 - [ ] 7. Fix the number check, because it warns on 10 of 31 right answers
+  - [x] 7a. Compare three versions of the check *(none passes: fewer false alarms also means that more mistakes are missed, because short numbers such as 47 are nearly always somewhere on 20 pages)*
+  - [ ] 7b. Test one last version on new answers. If it fails, keep the check we have
 - [ ] 8. Do a final test on questions never used before
 
 **Done when:** there is a final score and an explanation of what improved it.
