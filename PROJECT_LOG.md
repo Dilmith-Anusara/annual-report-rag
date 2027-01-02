@@ -1179,3 +1179,9 @@ New entries go at the bottom of each part. Old entries are not rewritten. If a d
 - Claude tried one more idea after seeing these results, D: long numbers on all 20 pages, short numbers only on the named page, calculations accepted. It gives 15.2% and 93.9%. It was made after seeing these answers, so these scores are not a fair test, and it does not pass either.
 - On answers marked wrong, A warns on 5 of 10, and B and C on 1 of 10. Most wrong answers use real numbers from the pages, so a number check cannot find them.
 - The student agreed with D79. Notebook 31, the plan and this log are committed and pushed at the student's request.
+- Claude created and ran `32_last_number_check.ipynb` (D79, 40 requests). The right answers and the code of version E were written before Gemini was asked.
+- The app answers 17 of these 20 questions right both times (34 of 40 answers). Of the other 6 answers 5 are "not found" and 1 is wrong. In all three questions the right page was not in the 20 pages. Claude marked them while knowing the right answers.
+- Together with notebook 29: 27 of 32 new questions with an answer are right every time, and all 5 misses come from the search.
+- Number check on 59 right answers and 230 planted mistakes: A 13.6% false alarms and 93.9% caught, E 5.1% and 92.6%. E passes the rule of D79, so it goes into the app.
+- These answers are easier than those of notebook 31. On those 105 answers E warns on 11.4% and A on 39.0%. That is not a fair test for E, because it was made after seeing them.
+- The student agreed to put version E in `check_reply.py` in four small steps, and types the code. Notebook 32, the plan and this log are committed and pushed at the student's request.
